@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { OLD_SAMPLE_TEXT } from './oldSampleText';
+
 const PREFIX = 'evsb2_';
 
 /** useState that survives page reloads. Falls back to the seed if storage is empty or broken. */
@@ -7,7 +9,7 @@ export function usePersistentState<T>(key: string, seed: T) {
   const [value, setValue] = useState<T>(() => {
     try {
       const raw = localStorage.getItem(PREFIX + key);
-      return raw ? (JSON.parse(raw) as T) : seed;
+      return raw ? (JSON.parse(raw, (_key, v) => (typeof v === 'string' && Object.hasOwn(OLD_SAMPLE_TEXT, v) ? OLD_SAMPLE_TEXT[v] : v)) as T) : seed;
     } catch {
       return seed;
     }
