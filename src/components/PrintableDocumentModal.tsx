@@ -13,6 +13,16 @@ import {
 } from 'lucide-react';
 import { Student, FeeItem, SchoolNotice } from '../types';
 import { SCHOOL_INFO } from '../data/mockData';
+import { allStoredAttendance } from '../services/storage';
+import { divisionFor } from './MarksModal';
+
+/** Attendance from the saved register only; blank when nothing has been marked. */
+const registerAttendance = (studentId: string) => {
+  const marks = Object.values(allStoredAttendance()).flat().filter((r) => r.studentId === studentId);
+  if (!marks.length) return '—';
+  const present = marks.filter((r) => r.status === 'present' || r.status === 'late').length;
+  return `${Math.round((present / marks.length) * 100)}% (${present} of ${marks.length} days)`;
+};
 
 export type PrintableDocumentType = 
   | { type: 'report_card'; student: Student }
@@ -31,6 +41,8 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
   onClose
 }) => {
   if (!documentData) return null;
+
+  const exam = documentData.type === 'report_card' ? documentData.student.exams?.[0] : undefined;
 
   const handlePrint = () => {
     window.print();
@@ -99,7 +111,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                   </div>
                 </div>
                 <div className="mt-3 inline-block px-4 py-1 bg-slate-900 text-amber-300 font-bold text-xs uppercase tracking-widest rounded-full">
-                  MPBSE, Bhopal • Annual Marksheet 2025-26
+                  MPBSE, Bhopal • {exam ? `${exam.examName} • ${exam.academicYear}` : 'Marksheet'}
                 </div>
               </div>
 
@@ -111,7 +123,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Samagra ID</span>
-                  <span className="font-mono font-bold text-slate-800">{documentData.student.samagraId || '198234561'}</span>
+                  <span className="font-mono font-bold text-slate-800">{documentData.student.samagraId || '—'}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Class / Section</span>
@@ -135,7 +147,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Attendance</span>
-                  <span className="font-bold text-emerald-700 font-mono">{documentData.student.attendanceRate}%</span>
+                  <span className="font-bold text-emerald-700 font-mono">{registerAttendance(documentData.student.id)}</span>
                 </div>
               </div>
 
@@ -159,8 +171,8 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                       documentData.student.exams[0].grades.map((g, idx) => (
                         <tr key={idx}>
                           <td className="p-2.5 font-medium border-r border-slate-300">{g.subject}</td>
-                          <td className="p-2.5 text-center font-mono border-r border-slate-300">{g.theoryMarks || Math.round(g.marksObtained * 0.75)}</td>
-                          <td className="p-2.5 text-center font-mono border-r border-slate-300">{g.practicalMarks || Math.round(g.marksObtained * 0.25)}</td>
+                          <td className="p-2.5 text-center font-mono border-r border-slate-300">{g.theoryMarks ?? '—'}</td>
+                          <td className="p-2.5 text-center font-mono border-r border-slate-300">{g.practicalMarks ?? '—'}</td>
                           <td className="p-2.5 text-center font-bold font-mono border-r border-slate-300">{g.marksObtained}</td>
                           <td className="p-2.5 text-center font-bold text-slate-900">{g.grade}</td>
                         </tr>
@@ -176,18 +188,17 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                   <h4 className="font-bold text-slate-800 uppercase text-[10px]">Part 2: Co-scholastic and Personal Qualities (CCE)</h4>
-                  <div className="flex justify-between"><span>Moral and Environmental Education:</span> <strong>A+ (Excellent)</strong></div>
-                  <div className="flex justify-between"><span>Art and Cultural Activities:</span> <strong>A (Very Good)</strong></div>
-                  <div className="flex justify-between"><span>Physical and Yoga Education:</span> <strong>A+ (Excellent)</strong></div>
-                  <div className="flex justify-between"><span>Discipline and Regularity:</span> <strong>A+ (Excellent)</strong></div>
+                  {['Moral and Environmental Education', 'Art and Cultural Activities', 'Physical and Yoga Education', 'Discipline and Regularity'].map((quality) => (
+                    <div key={quality} className="flex justify-between gap-2"><span>{quality}:</span> <span className="w-16 border-b border-slate-400" /></div>
+                  ))}
                 </div>
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                   <h4 className="font-bold text-slate-800 uppercase text-[10px]">Result and Division</h4>
-                  <div className="flex justify-between"><span>Total percentage:</span> <strong className="text-slate-900 font-mono">{documentData.student.exams?.[0]?.percentage || '88'}%</strong></div>
-                  <div className="flex justify-between"><span>Division:</span> <strong className="text-emerald-700">1st Division with Distinction</strong></div>
+                  <div className="flex justify-between"><span>Total percentage:</span> <strong className="text-slate-900 font-mono">{exam ? `${exam.percentage}%` : '—'}</strong></div>
+                  <div className="flex justify-between"><span>Division:</span> <strong className="text-emerald-700">{exam ? divisionFor(exam) : '—'}</strong></div>
                   <div className="text-[11px] text-slate-600 pt-1">
-                    Class teacher's remark: <em>Very bright and disciplined. Best wishes for the annual board examination.</em>
+                    Class teacher's remark: {exam?.remarks ? <em>{exam.remarks}</em> : <span className="block mt-4 border-b border-slate-400" />}
                   </div>
                 </div>
               </div>
@@ -205,7 +216,6 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <div className="font-serif italic text-slate-900 font-bold">Dr. R. Pandey</div>
                   <div className="w-32 border-b border-slate-900 mx-auto"></div>
                   <span className="font-bold text-slate-700">Principal</span>
                 </div>
@@ -242,13 +252,13 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                       Class: <strong className="text-white">{documentData.student.grade} - {documentData.student.section}</strong>
                     </div>
                     <div className="text-amber-200">
-                      Samagra ID: <strong className="font-mono text-white">{documentData.student.samagraId || '198234561'}</strong>
+                      Samagra ID: <strong className="font-mono text-white">{documentData.student.samagraId || '—'}</strong>
                     </div>
                     <div className="text-amber-200">
                       Admission No: <strong className="font-mono text-white">{documentData.student.admissionNo}</strong>
                     </div>
                     <div className="text-amber-200">
-                      Blood Group: <strong className="text-white">{documentData.student.bloodGroup}</strong>
+                      Blood Group: <strong className="text-white">{documentData.student.bloodGroup || '—'}</strong>
                     </div>
                   </div>
                 </div>
@@ -265,9 +275,9 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                   Emergency Contact and Address
                 </div>
                 <div className="space-y-1 text-[11px] text-slate-600">
-                  <p><strong>Father / Guardian:</strong> {documentData.student.fatherName} ({documentData.student.fatherPhone})</p>
-                  <p><strong>Address:</strong> {documentData.student.address}</p>
-                  <p><strong>School helpline:</strong> 0755-2894100 / 9826012345</p>
+                  <p><strong>Father / Guardian:</strong> {documentData.student.fatherName || '—'}{documentData.student.fatherPhone && ` (${documentData.student.fatherPhone})`}</p>
+                  <p><strong>Address:</strong> {documentData.student.address || '—'}</p>
+                  <p><strong>School helpline:</strong> {SCHOOL_INFO.phone}</p>
                 </div>
                 <div className="pt-3 border-t flex items-center justify-between text-[10px]">
                   <span className="font-mono">MPBSE Code: 231450</span>
@@ -291,7 +301,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                 </div>
                 <div className="text-right font-mono">
                   <div className="text-xs font-bold text-amber-700">{documentData.feeItem.invoiceNo}</div>
-                  <div className="text-[11px] text-slate-500">Date: {documentData.feeItem.paidDate || '2025-07-10'}</div>
+                  <div className="text-[11px] text-slate-500">Date: {documentData.feeItem.paidDate || 'Not paid yet'}</div>
                 </div>
               </div>
 
@@ -329,6 +339,10 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                     <td className="p-2.5 text-right font-mono font-semibold">₹{documentData.feeItem.tuitionFee.toLocaleString('en-IN')}</td>
                   </tr>
                   <tr>
+                    <td className="p-2.5 border-r border-slate-300">Transport Fee</td>
+                    <td className="p-2.5 text-right font-mono font-semibold">₹{documentData.feeItem.transportFee.toLocaleString('en-IN')}</td>
+                  </tr>
+                  <tr>
                     <td className="p-2.5 border-r border-slate-300">Science Laboratory and Practical Fee</td>
                     <td className="p-2.5 text-right font-mono font-semibold">₹{documentData.feeItem.labAndComputerFee.toLocaleString('en-IN')}</td>
                   </tr>
@@ -354,8 +368,8 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
               {/* Settlement Mode & Sign */}
               <div className="flex items-center justify-between text-xs pt-4 border-t">
                 <div>
-                  <p><strong>Payment mode:</strong> {documentData.feeItem.paymentMode}</p>
-                  <p className="font-mono text-slate-500 text-[11px]">Txn Ref: {documentData.feeItem.transactionRef}</p>
+                  <p><strong>Payment mode:</strong> {documentData.feeItem.paymentMode || '—'}</p>
+                  <p className="font-mono text-slate-500 text-[11px]">Txn Ref: {documentData.feeItem.transactionRef || '—'}</p>
                 </div>
                 <div className="text-center space-y-1">
                   <div className="w-32 border-b border-slate-900 mx-auto"></div>
@@ -398,8 +412,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
               </div>
 
               <div className="pt-12 text-right space-y-1 text-xs">
-                <div className="font-serif italic font-bold text-slate-900">Dr. R. Pandey</div>
-                <p className="font-bold text-slate-700">Principal</p>
+                <p className="font-bold text-slate-700">{documentData.notice.signedBy}</p>
                 <p className="text-[10px] text-slate-500">Education Valley School, Bhopal</p>
               </div>
             </div>

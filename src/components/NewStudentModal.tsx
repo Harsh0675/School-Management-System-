@@ -32,8 +32,8 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
   const [grade, setGrade] = useState('10th');
   const [section, setSection] = useState('A');
   const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
-  const [dob, setDob] = useState('2010-04-15');
-  const [bloodGroup, setBloodGroup] = useState('B+');
+  const [dob, setDob] = useState('');
+  const [bloodGroup, setBloodGroup] = useState('');
   const [bhopalZone, setBhopalZone] = useState(BHOPAL_ZONES[0]);
   const [address, setAddress] = useState('');
   const [busStop, setBusStop] = useState('');
@@ -58,6 +58,9 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
     const rollNo = `${Math.floor(10 + Math.random() * 80)}`;
     const feeStatus = initialDeposit >= 45000 ? 'paid' : initialDeposit > 0 ? 'partial' : 'overdue';
 
+    // An untouched '+91 98' prefix is not a phone number.
+    const typed = (phone: string) => (phone.trim() === '+91 98' ? '' : phone.trim());
+
     const newStudent: Student = {
       id: `std_${Date.now()}`,
       admissionNo,
@@ -68,18 +71,18 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
       gender,
       dob,
       bloodGroup,
-      address: address || `${bhopalZone}, Bhopal (M.P.)`,
+      address,
       bhopalZone,
-      busStop: busStop || `${bhopalZone} Main Chowk`,
+      busStop,
       house,
-      fatherName: fatherName || 'Guardian',
-      fatherOccupation: fatherOccupation || 'Professional',
-      fatherPhone: fatherPhone || '+91 98260 00000',
-      motherName: motherName || 'Mother',
-      motherOccupation: motherOccupation || 'Homemaker',
-      motherPhone: motherPhone || '+91 98260 00001',
-      phone: fatherPhone || '+91 98260 00000',
-      email: email || `${name.toLowerCase().replace(/\s+/g, '.')}@gmail.com`,
+      fatherName,
+      fatherOccupation,
+      fatherPhone: typed(fatherPhone),
+      motherName,
+      motherOccupation,
+      motherPhone: typed(motherPhone),
+      phone: typed(fatherPhone),
+      email,
       attendanceRate: 98.0,
       feeStatus,
       totalFeeDue: Math.max(0, 45000 - initialDeposit),
@@ -194,6 +197,7 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
                   onChange={(e) => setBloodGroup(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium"
                 >
+                  <option value="">Not recorded</option>
                   <option value="A+">A+</option>
                   <option value="A-">A-</option>
                   <option value="B+">B+</option>

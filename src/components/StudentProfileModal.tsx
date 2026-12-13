@@ -139,7 +139,7 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
               </div>
               <div>
                 <span className="text-slate-400">Aadhaar (Ref):</span>
-                <span className="font-mono text-slate-700 ml-2">{student.aadhaarNumber || 'Verified on file'}</span>
+                <span className="font-mono text-slate-700 ml-2">{student.aadhaarNumber || 'Not recorded'}</span>
               </div>
               <div className="sm:col-span-2">
                 <span className="text-slate-400">Residential Address:</span>

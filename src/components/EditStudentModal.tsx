@@ -7,9 +7,9 @@ export const EditStudentModal: React.FC<{ student: Student; onSave: (s: Student)
   const [form, setForm] = useState(student);
   const set = (key: keyof Student) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [key]: e.target.value });
 
-  const field = (label: string, key: keyof Student, type = 'text') => (
+  const field = (label: string, key: keyof Student, type = 'text', required = false) => (
     <label className="text-xs font-semibold text-slate-600">{label}
-      <input required type={type} value={String(form[key] ?? '')} onChange={set(key)} className={inputCls} />
+      <input required={required} type={type} value={String(form[key] ?? '')} onChange={set(key)} className={inputCls} />
     </label>
   );
   const select = (label: string, key: keyof Student, options: string[]) => (
@@ -21,11 +21,20 @@ export const EditStudentModal: React.FC<{ student: Student; onSave: (s: Student)
   return (
     <Modal wide title={`Edit ${student.name}`} onClose={onClose}>
       <form onSubmit={(e) => { e.preventDefault(); onSave(form); onClose(); }} className="grid sm:grid-cols-2 gap-3">
-        {field('Name', 'name')}
-        {field('Roll number', 'rollNo')}
+        {field('Name', 'name', 'text', true)}
+        {field('Roll number', 'rollNo', 'text', true)}
         {select('Class', 'grade', ['5th', '8th', '9th', '10th', '12th'])}
         {select('Section', 'section', ['A', 'B'])}
         {field('Father’s name', 'fatherName')}
+        {field('Mother’s name', 'motherName')}
+        {field('Samagra ID', 'samagraId')}
+        {field('Date of birth', 'dob', 'date')}
+        <label className="text-xs font-semibold text-slate-600">Blood group
+          <select value={form.bloodGroup} onChange={set('bloodGroup')} className={inputCls}>
+            <option value="">Not recorded</option>
+            {['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'].map((o) => <option key={o}>{o}</option>)}
+          </select>
+        </label>
         {field('Phone', 'phone', 'tel')}
         {field('Email', 'email', 'email')}
         {select('Bhopal zone', 'bhopalZone', BHOPAL_ZONES)}
