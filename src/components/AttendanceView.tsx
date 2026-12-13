@@ -14,6 +14,8 @@ import {
   Users,
   Search
 } from 'lucide-react';
+import { useToast } from './ui';
+import { localDate } from '../lib/store';
 import { Student, AttendanceStatus, Role, AttendanceRecord } from '../types';
 import { getStoredAttendance, saveStoredAttendance } from '../services/storage';
 
@@ -29,13 +31,15 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
   currentRole
 }) => {
   const [selectedDate, setSelectedDate] = useState<string>(
-    new Date().toISOString().split('T')[0]
+    localDate()
   );
   const [selectedGrade, setSelectedGrade] = useState<string>('10th');
   const [selectedSection, setSelectedSection] = useState<string>('A');
   const [searchFilter, setSearchFilter] = useState<string>('');
   const [attendanceMap, setAttendanceMap] = useState<{ [studentId: string]: AttendanceStatus }>({});
   const [isSavedRecently, setIsSavedRecently] = useState<boolean>(false);
+
+  const toast = useToast();
 
   // Filter students for selected grade & section
   const classStudents = students.filter(
@@ -88,15 +92,18 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
       status: attendanceMap[st.id] || 'present'
     }));
 
+    const previous = getStoredAttendance(selectedDate, selectedGrade, selectedSection);
+    const weight = (s?: AttendanceStatus) => (s === 'present' ? 0.2 : s === 'absent' ? -1.5 : 0);
     saveStoredAttendance(selectedDate, selectedGrade, selectedSection, records);
 
     // Recalculate and update student attendance rates
     const updatedStudents = students.map(st => {
       if (st.grade === selectedGrade && st.section === selectedSection) {
         const stStatus = attendanceMap[st.id];
-        // Minor dynamic adjustment for realism
-        const adjustment = stStatus === 'present' ? 0.2 : stStatus === 'absent' ? -1.5 : 0;
-        const newRate = Math.min(100, Math.max(50, +(st.attendanceRate + adjustment).toFixed(1)));
+        // Nudge the running percentage by this day's status
+        const before = previous.find(r => r.studentId === st.id)?.status;
+        const adjustment = weight(stStatus || 'present') - weight(before);
+        const newRate = Math.min(100, Math.max(0, +(st.attendanceRate + adjustment).toFixed(1)));
         return {
           ...st,
           attendanceRate: newRate
@@ -106,6 +113,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
     });
 
     onUpdateStudents(updatedStudents);
+    toast(`Attendance saved for class ${selectedGrade}-${selectedSection}`);
     setIsSavedRecently(true);
     setTimeout(() => setIsSavedRecently(false), 3000);
   };
@@ -133,11 +141,11 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-outfit">Daily Classroom Attendance</h2>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
-              CBSE Register
+              MP Board Register
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Mark morning session attendance, track leaves, and monitor 75% CBSE Board exam eligibility
+            Mark morning session attendance, track leaves, and monitor 75% MP Board Board exam eligibility
           </p>
         </div>
 

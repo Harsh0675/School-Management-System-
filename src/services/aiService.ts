@@ -74,7 +74,7 @@ export const generateAILessonPlan = async (
 ): Promise<LessonPlanResult> => {
   if (aiClient) {
     try {
-      const prompt = `You are a Senior CBSE Academic Coordinator at Education Valley School, Bhopal.
+      const prompt = `You are a Senior MP Board Academic Coordinator at Education Valley School, Bhopal.
 Create a structured pedagogical lesson plan for:
 Topic: "${topic}"
 Subject: ${subject}
@@ -119,13 +119,13 @@ Output valid JSON matching this schema:
 
   // Robust domain-specific generator for Bhopal school curriculum
   return {
-    title: `CBSE Pedagogical Lesson Plan: ${topic}`,
+    title: `MP Board Pedagogical Lesson Plan: ${topic}`,
     grade: grade,
     subject: subject,
     duration: duration,
     objectives: [
       `Understand fundamental definitions, principles, and mathematical/scientific derivations of ${topic}.`,
-      `Apply core concepts to solve standard CBSE NCERT exemplar problems and real-world scenarios.`,
+      `Apply core concepts to solve standard MP Board NCERT exemplar problems and real-world scenarios.`,
       `Demonstrate analytical reasoning through guided questioning and peer discussion.`
     ],
     materialsNeeded: [
@@ -144,7 +144,7 @@ Output valid JSON matching this schema:
       {
         phase: 'Direct Concept Explanation',
         durationMinutes: 18,
-        activity: `Step-by-step breakdown of ${topic} on the digital board with labeled diagrams, core formulas, and critical exceptions noted in the CBSE syllabus.`,
+        activity: `Step-by-step breakdown of ${topic} on the digital board with labeled diagrams, core formulas, and critical exceptions noted in the MP Board syllabus.`,
         teacherGuidance: 'Pause every 5 minutes to conduct a rapid cold-call check for understanding.'
       },
       {
@@ -163,7 +163,7 @@ Output valid JSON matching this schema:
     assessmentQuestions: [
       {
         question: `Define the primary governing law/concept behind ${topic} and state its SI unit or standard mathematical representation.`,
-        expectedAnswer: `Precise definition aligned with CBSE Board keywords and proper units.`,
+        expectedAnswer: `Precise definition aligned with MP Board Board keywords and proper units.`,
         type: 'Conceptual'
       },
       {
@@ -185,7 +185,7 @@ export const generateAIQuestionPaper = async (
   if (aiClient) {
     try {
       const prompt = `You are the Controller of Examinations at Education Valley School, Bhopal.
-Generate an authentic CBSE-aligned question paper for:
+Generate an authentic MP Board-aligned question paper for:
 Subject: ${subject}
 Grade: ${grade}
 Topic: "${topic}"
@@ -232,7 +232,7 @@ Output valid JSON matching this schema:
     }
   }
 
-  // High-fidelity CBSE format generator
+  // High-fidelity MP Board format generator
   return {
     schoolName: 'EDUCATION VALLEY SCHOOL, BHOPAL',
     examTitle: `${examType.toUpperCase()} • ACADEMIC SESSION 2025-26`,
@@ -245,7 +245,7 @@ Output valid JSON matching this schema:
       'Section A comprises 4 Objective/MCQ questions of 1 mark each.',
       'Section B comprises 3 Short Answer questions of 2 marks each.',
       'Section C comprises 3 Long Answer/Analytical questions of 5 marks each with internal choice.',
-      'Use of electronic calculators is strictly prohibited as per CBSE board regulations.'
+      'Use of electronic calculators is strictly prohibited as per MP Board board regulations.'
     ],
     sections: [
       {
@@ -262,7 +262,7 @@ Output valid JSON matching this schema:
               'It violates conservation of energy',
               'None of the above'
             ],
-            answerKey: 'Option (B) - Directly proportional as per standard CBSE formulation.'
+            answerKey: 'Option (B) - Directly proportional as per standard MP Board formulation.'
           },
           {
             qNum: 2,
@@ -298,7 +298,7 @@ Output valid JSON matching this schema:
               'A is true but R is false',
               'A is false but R is true'
             ],
-            answerKey: 'Option (A) - Standard CBSE Assertion & Reasoning pattern.'
+            answerKey: 'Option (A) - Standard MP Board Assertion & Reasoning pattern.'
           }
         ]
       },
@@ -399,7 +399,7 @@ Output valid JSON matching this schema:
     category: 'academic',
     targetAudience: targetAudience,
     bodyParagraphs: [
-      `This is to inform all respected parents, faculty members, and students of Education Valley School, Bhopal regarding ${topic}. The school administration has finalized all operational arrangements in compliance with CBSE academic directives.`,
+      `This is to inform all respected parents, faculty members, and students of Education Valley School, Bhopal regarding ${topic}. The school administration has finalized all operational arrangements in compliance with MP Board academic directives.`,
       `Students are advised to review the designated schedules carefully. For students commuting via the school bus fleet across Bhopal zones (Kolar, Arera Colony, MP Nagar, BHEL, Koh-e-Fiza), all transport timings will be synchronized accordingly.`
     ],
     actionItems: [
@@ -419,7 +419,7 @@ export const generateAcademicContent = async (
     try {
       const response = await aiClient.models.generateContent({
         model: 'gemini-2.5-flash',
-        contents: `You are an expert CBSE Academic Director and Curriculum Specialist for Education Valley School, Bhopal (Affiliated with CBSE New Delhi).
+        contents: `You are an expert MP Board Academic Director and Curriculum Specialist for Education Valley School, Bhopal (Affiliated with MPBSE Bhopal).
 Generate a rich, highly detailed, beautifully formatted Markdown document based on the following request:
 ${promptText}
 
@@ -435,8 +435,10 @@ Ensure high academic rigor, adherence to NEP 2020 and NCERT guidelines, realisti
 
   // Fallback rich Markdown templates
   if (type === 'lesson_plan') {
-    return `# EDUCATION VALLEY SCHOOL, BHOPAL
-**CBSE Affiliation No. 1030982 | Session 2025-26**
+    return `> SAMPLE TEMPLATE: no AI key is set up, so this is fixed example text, not generated from your inputs.
+
+# EDUCATION VALLEY SCHOOL, BHOPAL
+**MPBSE School Code 231450 | Session 2025-26**
 ## PEDAGOGICAL LESSON PLAN (NEP 2020 5E MODEL)
 
 ---
@@ -477,7 +479,7 @@ By the end of this lesson, students will be able to:
 
 #### 4. Elaborate (00:32 – 00:40 Mins)
 * **Real-World Application:** Discuss optical fiber communication networks powering smart infrastructure across Bhopal IT Park and MPSEDC telecom lines.
-* Solve CBSE 3-mark sample numerical on blackboard.
+* Solve MP Board 3-mark sample numerical on blackboard.
 
 #### 5. Evaluate (00:40 – 00:45 Mins)
 * **Formative Rapid Quiz:**
@@ -494,8 +496,10 @@ By the end of this lesson, students will be able to:
 * Complete NCERT Exercises 10.1 to 10.4 in Physics fair notebook.
 * Write a 150-word lab record note on critical angle observed in glass block.`;
   } else if (type === 'question_paper') {
-    return `# EDUCATION VALLEY SCHOOL, BHOPAL
-**CBSE Affiliation No. 1030982 | School Code: 50412**
+    return `> SAMPLE TEMPLATE: no AI key is set up, so this is fixed example text, not generated from your inputs.
+
+# EDUCATION VALLEY SCHOOL, BHOPAL
+**MPBSE School Code 231450 | School Code: 50412**
 ### PERIODIC ASSESSMENT 2 (EXAMINATION 2025-26)
 * **Class:** 10th Standard | **Subject:** Mathematics (Standard - Code 041)
 * **Time Allowed:** 2 Hours | **Maximum Marks:** 40 Marks
@@ -557,8 +561,10 @@ A motorboat whose speed is $18\\text{ km/h}$ in still water takes $1$ hour more 
 * **Q2 Answer:** (b) $22$ [$a = -3, d = 2.5 \\implies a_{11} = -3 + 10(2.5) = 22$]
 * **Q15 Solution:** Speed in still water $= 18$. Upstream $= 18-x$, Downstream $= 18+x$. Equation: $\\frac{24}{18-x} - \\frac{24}{18+x} = 1 \\implies 24(2x) = 324 - x^2 \\implies x^2 + 48x - 324 = 0$. Roots: $(x+54)(x-6)=0 \\implies x = 6\\text{ km/h}$.`;
   } else {
-    return `# EDUCATION VALLEY SCHOOL, BHOPAL
-**CBSE Affiliation No. 1030982 | Kolar Road Campus**
+    return `> SAMPLE TEMPLATE: no AI key is set up, so this is fixed example text, not generated from your inputs.
+
+# EDUCATION VALLEY SCHOOL, BHOPAL
+**MPBSE School Code 231450 | Kolar Road Campus**
 **OFFICIAL ADMINISTRATIVE CIRCULAR**
 
 **Circular Ref No:** EVSB/CIR/2025/184 &emsp;&emsp; **Date:** October 10, 2025

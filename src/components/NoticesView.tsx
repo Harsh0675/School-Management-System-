@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   Users
 } from 'lucide-react';
+import { ConfirmDialog } from './ui';
 import { SchoolNotice, Role } from '../types';
 
 interface NoticesViewProps {
@@ -21,6 +22,8 @@ interface NoticesViewProps {
   onAddNotice: (notice: SchoolNotice) => void;
   onPrintNotice: (notice: SchoolNotice) => void;
   onOpenAiStudio: () => void;
+  onDeleteNotice: (id: string) => void;
+  onTogglePin: (id: string) => void;
   currentRole: Role;
 }
 
@@ -29,20 +32,24 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
   onAddNotice,
   onPrintNotice,
   onOpenAiStudio,
+  onDeleteNotice,
+  onTogglePin,
   currentRole
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAudience, setSelectedAudience] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isNewNoticeModalOpen, setIsNewNoticeModalOpen] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<SchoolNotice | null>(null);
+  const canPublish = currentRole === 'principal' || currentRole === 'teacher';
 
   // New Notice State
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [targetAudience, setTargetAudience] = useState<SchoolNotice['targetAudience']>('all');
+  const [targetAudience, setTargetAudience] = useState<SchoolNotice['targetAudience']>('All');
   const [category, setCategory] = useState<SchoolNotice['category']>('academic');
   const [priority, setPriority] = useState<SchoolNotice['priority']>('medium');
-  const [signedBy, setSignedBy] = useState('Dr. Sudhir Sharma (Principal)');
+  const [signedBy, setSignedBy] = useState('Dr. Rameshwar Pandey (Principal)');
 
   const filteredNotices = notices.filter(notice => {
     const matchesSearch = 
@@ -76,6 +83,8 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
     setContent('');
   };
 
+  filteredNotices.sort((a, b) => Number(!!b.isPinned) - Number(!!a.isPinned));
+
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       {/* Header */}
@@ -88,11 +97,11 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Publish official CBSE administrative orders, event notifications & parent circulars
+            Publish official MP Board administrative orders, event notifications & parent circulars
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        {canPublish && (<div className="flex items-center gap-2">
           <button
             onClick={onOpenAiStudio}
             className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-semibold border border-indigo-200 transition-colors flex items-center gap-1.5"
@@ -108,7 +117,7 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
             <Plus className="w-4 h-4" />
             <span>Publish Circular</span>
           </button>
-        </div>
+        </div>)}
       </div>
 
       {/* Filter & Search Bar */}
@@ -131,10 +140,9 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
             className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500"
           >
             <option value="all">All Audiences</option>
-            <option value="parents">Parents</option>
-            <option value="students">Students</option>
-            <option value="teachers">Teachers</option>
-            <option value="staff">Staff</option>
+            <option value="Parents">Parents</option>
+<option value="Students">Students</option>
+<option value="Teachers">Teachers</option>
           </select>
 
           <select
@@ -144,10 +152,11 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
           >
             <option value="all">All Categories</option>
             <option value="academic">Academic</option>
-            <option value="administrative">Administrative</option>
-            <option value="sports_events">Sports & Events</option>
-            <option value="holiday">Holiday</option>
-            <option value="transport">Transport</option>
+<option value="exam">Exam</option>
+<option value="fee">Fee</option>
+<option value="holiday">Holiday</option>
+<option value="event">Event</option>
+<option value="urgent">Urgent</option>
           </select>
         </div>
       </div>
@@ -198,6 +207,12 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print Circular</span>
                   </button>
+                  {canPublish && (
+                    <>
+                      <button onClick={() => onTogglePin(notice.id)} className="px-2 py-1 bg-slate-100 text-slate-700 rounded-lg font-semibold">{notice.isPinned ? 'Unpin' : 'Pin'}</button>
+                      <button onClick={() => setPendingDelete(notice)} className="px-2 py-1 bg-rose-50 text-rose-700 rounded-lg font-semibold">Delete</button>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -217,6 +232,8 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
           );
         })}
       </div>
+
+      {pendingDelete && <ConfirmDialog title="Delete notice?" message={pendingDelete.title} confirmLabel="Delete" onConfirm={() => onDeleteNotice(pendingDelete.id)} onClose={() => setPendingDelete(null)} />}
 
       {/* Publish Notice Modal */}
       {isNewNoticeModalOpen && (
@@ -257,11 +274,10 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
                     onChange={(e) => setTargetAudience(e.target.value as any)}
                     className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl"
                   >
-                    <option value="all">Everyone</option>
-                    <option value="parents">Parents</option>
-                    <option value="students">Students</option>
-                    <option value="teachers">Teachers</option>
-                    <option value="staff">Staff</option>
+                    <option value="All">Everyone</option>
+<option value="Parents">Parents</option>
+<option value="Students">Students</option>
+<option value="Teachers">Teachers</option>
                   </select>
                 </div>
 
@@ -275,10 +291,11 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
                     className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl"
                   >
                     <option value="academic">Academic</option>
-                    <option value="administrative">Administrative</option>
-                    <option value="sports_events">Sports & Events</option>
-                    <option value="holiday">Holiday</option>
-                    <option value="transport">Transport</option>
+<option value="exam">Exam</option>
+<option value="fee">Fee</option>
+<option value="holiday">Holiday</option>
+<option value="event">Event</option>
+<option value="urgent">Urgent</option>
                   </select>
                 </div>
 

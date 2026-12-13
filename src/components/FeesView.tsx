@@ -16,6 +16,8 @@ import {
   Building2,
   Receipt
 } from 'lucide-react';
+import { Modal, inputCls, primaryBtn } from './ui';
+import { localDate } from '../lib/store';
 import { FeeItem, Student, Role } from '../types';
 
 interface FeesViewProps {
@@ -23,6 +25,7 @@ interface FeesViewProps {
   students: Student[];
   onAddFeePayment: (fee: FeeItem) => void;
   onPrintFeeReceipt: (feeItem: FeeItem) => void;
+  onSettleInvoice: (id: string, amount: number) => void;
   currentRole: Role;
 }
 
@@ -31,9 +34,13 @@ export const FeesView: React.FC<FeesViewProps> = ({
   students,
   onAddFeePayment,
   onPrintFeeReceipt,
+  onSettleInvoice,
   currentRole
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const canCollect = currentRole === 'principal' || currentRole === 'accountant';
+  const [settling, setSettling] = useState<FeeItem | null>(null);
+  const [settleAmount, setSettleAmount] = useState(0);
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [isCollectModalOpen, setIsCollectModalOpen] = useState(false);
   const [isUpiModalOpen, setIsUpiModalOpen] = useState(false);
@@ -106,7 +113,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
       paidAmount,
       dueAmount: due,
       dueDate: '2025-07-15',
-      paidDate: new Date().toISOString().split('T')[0],
+      paidDate: localDate(),
       status,
       paymentMode,
       transactionRef,
@@ -133,13 +140,13 @@ export const FeesView: React.FC<FeesViewProps> = ({
           </p>
         </div>
 
-        <button
+        {canCollect && (<button
           onClick={() => setIsCollectModalOpen(true)}
           className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           <span>Collect / Record Fee</span>
-        </button>
+        </button>)}
       </div>
 
       {/* KPI Cards */}
@@ -262,6 +269,9 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
                   <td className="py-3 px-4 text-right">
                     <div className="flex items-center justify-end gap-1.5">
+                      {canCollect && fee.dueAmount > 0 && (
+                        <button onClick={() => { setSettling(fee); setSettleAmount(fee.dueAmount); }} className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold">Collect</button>
+                      )}
                       {/* UPI QR Quick Pay Button */}
                       <button
                         onClick={() => {
@@ -291,6 +301,17 @@ export const FeesView: React.FC<FeesViewProps> = ({
           </table>
         </div>
       </div>
+
+      {settling && (
+        <Modal title={`Collect from ${settling.studentName}`} onClose={() => setSettling(null)}>
+          <form onSubmit={(e) => { e.preventDefault(); onSettleInvoice(settling.id, settleAmount); setSettling(null); }}>
+            <label className="text-xs font-semibold text-slate-600">Amount received (₹), up to {settling.dueAmount}
+              <input autoFocus required type="number" min={1} max={settling.dueAmount} value={settleAmount || ''} onChange={(e) => setSettleAmount(Number(e.target.value))} className={inputCls} />
+            </label>
+            <div className="flex justify-end mt-4"><button type="submit" className={primaryBtn}>Record payment</button></div>
+          </form>
+        </Modal>
+      )}
 
       {/* Collect Fee Modal */}
       {isCollectModalOpen && (
@@ -393,7 +414,16 @@ export const FeesView: React.FC<FeesViewProps> = ({
                       className="w-full mt-0.5 px-2 py-1 bg-white border border-slate-200 rounded-lg font-mono font-bold"
                     />
                   </div>
+                  <div>
+                    <span className="text-slate-500">Activity & Sports:</span>
+                    <input type="number" min={0} value={activityFee} onChange={(e) => setActivityFee(Number(e.target.value))} className="w-full mt-0.5 px-2 py-1 bg-white border border-slate-200 rounded-lg font-mono font-bold" />
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Examination:</span>
+                    <input type="number" min={0} value={examFee} onChange={(e) => setExamFee(Number(e.target.value))} className="w-full mt-0.5 px-2 py-1 bg-white border border-slate-200 rounded-lg font-mono font-bold" />
+                  </div>
                 </div>
+                <div className="text-xs font-bold text-slate-900">Invoice total: ₹{(tuitionFee + transportFee + labFee + activityFee + examFee).toLocaleString('en-IN')}</div>
               </div>
 
               {/* Amount Being Paid Now */}

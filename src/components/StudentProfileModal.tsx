@@ -22,7 +22,9 @@ interface StudentProfileModalProps {
   onClose: () => void;
   onPrintIdCard: (student: Student) => void;
   onPrintReportCard: (student: Student) => void;
-  onCollectFee: (student: Student) => void;
+  onCollectFee?: (student: Student) => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
 }
 
 export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
@@ -30,7 +32,9 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
   onClose,
   onPrintIdCard,
   onPrintReportCard,
-  onCollectFee
+  onCollectFee,
+  onEdit,
+  onDelete
 }) => {
   if (!student) return null;
 
@@ -74,7 +78,7 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
                   className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-md transition-all flex items-center gap-1.5"
                 >
                   <GraduationCap className="w-3.5 h-3.5" />
-                  <span>CBSE Report Card</span>
+                  <span>MP Board Report Card</span>
                 </button>
                 <button
                   onClick={() => onPrintIdCard(student)}
@@ -95,7 +99,7 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
             <div>
               <div className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Attendance Rate</div>
               <div className="text-lg font-bold text-slate-900 font-mono mt-0.5">{student.attendanceRate}%</div>
-              <div className="text-[10px] text-emerald-600 font-medium">Regular (CBSE Norm)</div>
+              <div className="text-[10px] text-emerald-600 font-medium">Regular (MP Board Norm)</div>
             </div>
             <div className="border-x border-slate-200 px-2">
               <div className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Fee Balance Due</div>
@@ -197,11 +201,11 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
             </div>
           </div>
 
-          {/* Section 4: Academic Records / CBSE Examination */}
+          {/* Section 4: Academic Records / MP Board Examination */}
           {student.exams && student.exams.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">
-                Recent CBSE Examination Performance
+                Recent MP Board Examination Performance
               </h3>
               <div className="border border-slate-200 rounded-xl overflow-hidden">
                 <div className="bg-slate-100 p-3 flex items-center justify-between font-semibold">
@@ -247,7 +251,13 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
             Student Record ID: <span className="font-mono">{student.id}</span>
           </div>
           <div className="flex items-center gap-2">
-            {student.totalFeeDue > 0 && (
+            {onEdit && (
+              <button onClick={onEdit} className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl font-bold">Edit</button>
+            )}
+            {onDelete && (
+              <button onClick={onDelete} className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-bold">Remove</button>
+            )}
+            {onCollectFee && student.totalFeeDue > 0 && (
               <button
                 onClick={() => onCollectFee(student)}
                 className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold shadow-xs transition-colors flex items-center gap-1.5"

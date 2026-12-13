@@ -14,6 +14,7 @@ import {
   Building2,
   CheckCircle2
 } from 'lucide-react';
+import { initialsAvatar } from '../lib/store';
 import { StaffMember, Role } from '../types';
 import { BHOPAL_ZONES } from '../data/mockData';
 
@@ -84,7 +85,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
       bhopalArea,
       joiningDate: new Date().toISOString().split('T')[0],
       status: 'active',
-      avatarUrl: `https://images.unsplash.com/photo-${1534528741775 + Math.floor(Math.random() * 1000)}?w=150&auto=format&fit=crop&q=80`
+      avatarUrl: initialsAvatar(name)
     };
 
     onAddStaff(newMember);
@@ -107,7 +108,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Certified CBSE educators, administrative officers & Bhopal campus staff directory
+            Certified MP Board educators, administrative officers & Bhopal campus staff directory
           </p>
         </div>
 

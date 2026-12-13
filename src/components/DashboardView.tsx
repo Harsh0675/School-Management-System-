@@ -65,7 +65,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Top Welcome Banner - MP Board Style */}
       <div className="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-amber-500/30">
         <div className="absolute right-0 top-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -237,7 +237,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           समग्र ID: <span className="font-semibold text-slate-800">{student.samagraId || 'N/A'}</span>
                         </span>
                         <span>•</span>
-                        <span className="text-[11px]">मध्यम: {student.medium || 'Hindi'}</span>
+                        <span className="text-[11px]">मोबाइल: {student.phone}</span>
                         <span>•</span>
                         <span className="text-[11px]">पिता: {student.fatherName}</span>
                       </div>

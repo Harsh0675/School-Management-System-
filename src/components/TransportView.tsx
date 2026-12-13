@@ -37,9 +37,7 @@ export const TransportView: React.FC<TransportViewProps> = ({
   // Students on this route
   const routeStudents = students.filter(s => {
     if (!selectedRoute) return false;
-    const zoneKeyword = selectedRoute.routeNo.split('(')[1]?.replace(')', '') || '';
-    return s.bhopalZone.toLowerCase().includes(zoneKeyword.toLowerCase()) ||
-           selectedRoute.stops.some(st => s.busStop?.toLowerCase().includes(st.name.toLowerCase()));
+    return s.busRouteId === selectedRoute.id;
   });
 
   // Simulated GPS Telemetry heartbeat
@@ -69,11 +67,11 @@ export const TransportView: React.FC<TransportViewProps> = ({
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-outfit">Bhopal Transport Fleet & GPS Tracking</h2>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-              8 Active Routes
+              {routesState.length} Active Routes
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Real-time GPS telemetry across Bhopal zones, driver speed monitoring & student safety logs
+            Routes, stops, crew and boarding list. Speed readings are simulated, not from real buses.
           </p>
         </div>
 
@@ -87,7 +85,7 @@ export const TransportView: React.FC<TransportViewProps> = ({
             }`}
           >
             <Radio className={`w-3.5 h-3.5 ${isSimulatingGps ? 'animate-pulse text-emerald-600' : ''}`} />
-            <span>{isSimulatingGps ? 'Live GPS Feed Active' : 'GPS Simulation Paused'}</span>
+            <span>{isSimulatingGps ? 'Simulated GPS (demo)' : 'GPS Simulation Paused'}</span>
           </button>
         </div>
       </div>
@@ -183,7 +181,7 @@ export const TransportView: React.FC<TransportViewProps> = ({
 
                 <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-indigo-100">
                   {selectedRoute.stops.map((stop, idx) => {
-                    const isCurrent = stop.name === selectedRoute.currentLocationName;
+                    const isCurrent = selectedRoute.currentLocationName.includes(stop.stopName);
                     const isLast = idx === selectedRoute.stops.length - 1;
 
                     return (
@@ -200,7 +198,7 @@ export const TransportView: React.FC<TransportViewProps> = ({
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50/70 p-3 rounded-xl border border-slate-200/80">
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-xs text-slate-900">{stop.name}</span>
+                              <span className="font-bold text-xs text-slate-900">{stop.stopName}</span>
                               {isCurrent && (
                                 <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800">
                                   Current Bus Location
@@ -215,7 +213,7 @@ export const TransportView: React.FC<TransportViewProps> = ({
                             <div className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
                               <span>Drop: {stop.dropTime}</span>
                               <span>•</span>
-                              <span>Boarding: {stop.studentCount} Students</span>
+                              <span>{stop.landmark}</span>
                             </div>
                           </div>
 
@@ -261,11 +259,11 @@ export const TransportView: React.FC<TransportViewProps> = ({
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-bold uppercase text-slate-400 block">Bus Attendant / Conductor</span>
-                  <strong className="text-xs text-slate-900">{selectedRoute.attendantName}</strong>
+                  <strong className="text-xs text-slate-900">{selectedRoute.conductorName}</strong>
                   <div className="text-[10px] text-slate-500">Student Safety & Boarding</div>
                 </div>
                 <a
-                  href={`tel:${selectedRoute.attendantPhone}`}
+                  href={`tel:${selectedRoute.conductorPhone}`}
                   className="p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
                   title="Call Attendant"
                 >

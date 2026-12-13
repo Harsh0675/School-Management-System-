@@ -44,7 +44,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
   const [selectedFeeStatus, setSelectedFeeStatus] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('table');
 
-  const grades = ['5th', '8th', '10th', '12th'];
+  const grades = [...new Set(students.map(s => s.grade))].sort((a, b) => parseInt(a) - parseInt(b));
 
   const filteredStudents = students.filter(student => {
     const matchesSearch = 
@@ -86,7 +86,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Access student profiles, CBSE marks rosters, fee clearance & ID card issuing
+            Access student profiles, MP Board marks rosters, fee clearance & ID card issuing
           </p>
         </div>
 
@@ -324,7 +324,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                           <button
                             onClick={() => onPrintReportCard(student)}
                             className="p-1.5 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
-                            title="Print CBSE Report Card"
+                            title="Print MP Board Report Card"
                           >
                             <GraduationCap className="w-4 h-4" />
                           </button>

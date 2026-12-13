@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark theme: remap the light surfaces and text used across the views. */
+.dark { color-scheme: dark; }
+.dark main, .dark [role="dialog"] { color: #e2e8f0; }
+.dark .bg-slate-100.h-screen { background-color: #0b1220; }
+.dark main .bg-white, .dark [role="dialog"].bg-white, .dark [role="dialog"] .bg-white { background-color: #131c2e; }
+.dark main .bg-slate-50, .dark [role="dialog"] .bg-slate-50, .dark main .bg-slate-100, .dark [role="dialog"] .bg-slate-100 { background-color: #1c2740; }
+.dark main .border-slate-100, .dark main .border-slate-200, .dark [role="dialog"] .border-slate-100, .dark [role="dialog"] .border-slate-200,
+.dark [role="dialog"].border-slate-200, .dark main .divide-slate-100 > * { border-color: #2a3753; }
+.dark main .text-slate-900, .dark [role="dialog"] .text-slate-900, .dark main .text-slate-800, .dark [role="dialog"] .text-slate-800 { color: #f1f5f9; }
+.dark main .text-slate-700, .dark [role="dialog"] .text-slate-700 { color: #cbd5e1; }
+.dark main .text-slate-600, .dark [role="dialog"] .text-slate-600, .dark main .text-slate-500 { color: #94a3b8; }
+.dark main .hover\:bg-slate-50:hover { background-color: #1c2740; }
+.dark main .bg-amber-50, .dark main .bg-emerald-50, .dark main .bg-rose-50, .dark main .bg-indigo-50, .dark main .bg-blue-50 { background-color: #243049; }

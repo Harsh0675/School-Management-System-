@@ -144,3 +144,11 @@ The repository currently describes the project as available for educational and 
 ## 👤 Author
 
 **Harsh0675** — https://github.com/Harsh0675
+
+## Using the portal
+
+- **Ctrl K** finds any student, page or action.
+- The home screen shows the welcome banner. To show a real photo to every visitor, save it as `public/banner.jpg`. The **Add banner photo** button changes it only in the current browser.
+- Records are saved in the browser. Use **Insights & Data → Download backup** regularly.
+- The role switcher is a demo view, not a login. Do not put real student data on a public deployment.
+- Do not set `VITE_GEMINI_API_KEY` for a public build: the key would be readable by any visitor.

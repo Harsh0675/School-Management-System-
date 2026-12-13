@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Student } from '../types';
 import { BHOPAL_ZONES, HOUSES } from '../data/mockData';
+import { initialsAvatar } from '../lib/store';
 
 interface NewStudentModalProps {
   isOpen: boolean;
@@ -26,7 +27,6 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
   onClose,
   onAddStudent
 }) => {
-  if (!isOpen) return null;
 
   const [name, setName] = useState('');
   const [grade, setGrade] = useState('10th');
@@ -37,7 +37,7 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
   const [bhopalZone, setBhopalZone] = useState(BHOPAL_ZONES[0]);
   const [address, setAddress] = useState('');
   const [busStop, setBusStop] = useState('');
-  const [house, setHouse] = useState(HOUSES[0]);
+  const [house, setHouse] = useState<Student['house']>(HOUSES[0]);
 
   // Parents
   const [fatherName, setFatherName] = useState('');
@@ -48,6 +48,8 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
   const [motherPhone, setMotherPhone] = useState('+91 98');
   const [email, setEmail] = useState('');
   const [initialDeposit, setInitialDeposit] = useState<number>(45000);
+
+  if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,28 +85,7 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
       totalFeeDue: Math.max(0, 45000 - initialDeposit),
       totalFeePaid: initialDeposit,
       admissionDate: new Date().toISOString().split('T')[0],
-      avatarUrl: `https://images.unsplash.com/photo-${gender === 'Male' ? '1539571696357-5a69c17a67c6' : '1534528741775-53994a69daeb'}?w=150&auto=format&fit=crop&q=80`,
-      exams: [
-        {
-          id: `ex_${Date.now()}`,
-          examName: 'Periodic Test 1 (Baseline)',
-          term: 'Term 1',
-          academicYear: '2025-26',
-          totalMaxMarks: 500,
-          totalObtainedMarks: 450,
-          percentage: 90.0,
-          overallGrade: 'A1',
-          rankInClass: 5,
-          remarks: 'Strong initial baseline evaluation.',
-          grades: [
-            { subject: 'English Communicative', marksObtained: 90, maxMarks: 100, grade: 'A1' },
-            { subject: 'Mathematics (Standard)', marksObtained: 92, maxMarks: 100, grade: 'A1' },
-            { subject: 'Science (Theory + Lab)', marksObtained: 88, maxMarks: 100, grade: 'A2' },
-            { subject: 'Social Science', marksObtained: 86, maxMarks: 100, grade: 'A2' },
-            { subject: 'Artificial Intelligence & CS', marksObtained: 94, maxMarks: 100, grade: 'A1' }
-          ]
-        }
-      ]
+      avatarUrl: initialsAvatar(name)
     };
 
     onAddStudent(newStudent);
@@ -229,7 +210,7 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
               <label className="block font-bold text-slate-700 mb-1">House Allocation</label>
               <select
                 value={house}
-                onChange={(e) => setHouse(e.target.value)}
+                onChange={(e) => setHouse(e.target.value as Student['house'])}
                 className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium"
               >
                 {HOUSES.map(h => (

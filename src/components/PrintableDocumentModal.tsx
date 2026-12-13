@@ -18,7 +18,8 @@ export type PrintableDocumentType =
   | { type: 'report_card'; student: Student }
   | { type: 'id_card'; student: Student }
   | { type: 'fee_receipt'; feeItem: FeeItem }
-  | { type: 'notice'; notice: SchoolNotice };
+  | { type: 'notice'; notice: SchoolNotice }
+  | { type: 'text'; title: string; content: string };
 
 interface PrintableDocumentModalProps {
   documentData: PrintableDocumentType | null;
@@ -67,6 +68,12 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
 
         {/* Printable Content Body */}
         <div className="p-8 overflow-y-auto space-y-6 text-slate-900 bg-white print:p-6 print:overflow-visible">
+          {documentData.type === 'text' && (
+            <div>
+              <h2 className="text-lg font-bold mb-3">{documentData.title}</h2>
+              <div className="whitespace-pre-wrap text-sm leading-relaxed">{documentData.content}</div>
+            </div>
+          )}
           
           {/* ========================================================================= */}
           {/* TYPE 1: MP BOARD OFFICIAL MARKSHEET (प्रगति पत्रक) */}
@@ -124,7 +131,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">माध्यम (Medium)</span>
-                  <span className="font-medium text-slate-800">{documentData.student.medium || 'Hindi Medium'}</span>
+                  <span className="font-medium text-slate-800">Hindi / English</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">उपस्थिति (Attendance)</span>

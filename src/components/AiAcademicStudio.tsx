@@ -57,9 +57,9 @@ export const AiAcademicStudio: React.FC<AiAcademicStudioProps> = ({
 
     let prompt = '';
     if (activeStudioTab === 'lesson_plan') {
-      prompt = `Create a comprehensive CBSE Lesson Plan for ${lpGrade}, Subject: ${lpSubject}, Chapter/Topic: "${lpTopic}". Duration: ${lpDuration}. Format using ${lpModel} with Learning Outcomes, 5E Phases (Engage, Explore, Explain, Elaborate, Evaluate), Teaching Aids, Real-world Bhopal/MP context connections, and Homework.`;
+      prompt = `Create a comprehensive MP Board Lesson Plan for ${lpGrade}, Subject: ${lpSubject}, Chapter/Topic: "${lpTopic}". Duration: ${lpDuration}. Format using ${lpModel} with Learning Outcomes, 5E Phases (Engage, Explore, Explain, Elaborate, Evaluate), Teaching Aids, Real-world Bhopal/MP context connections, and Homework.`;
     } else if (activeStudioTab === 'question_paper') {
-      prompt = `Generate a standard CBSE Question Paper and Blueprint for ${qpGrade}, Subject: ${qpSubject}, Topics: "${qpTopic}". Total Marks: ${qpMarks}, Difficulty: ${qpDifficulty}. Include Section A (1-mark MCQs), Section B (2-mark Short Answer), Section C (3-mark Conceptual), Section D (5-mark Long/Case Study) and a concise Marking Scheme.`;
+      prompt = `Generate a standard MP Board Question Paper and Blueprint for ${qpGrade}, Subject: ${qpSubject}, Topics: "${qpTopic}". Total Marks: ${qpMarks}, Difficulty: ${qpDifficulty}. Include Section A (1-mark MCQs), Section B (2-mark Short Answer), Section C (3-mark Conceptual), Section D (5-mark Long/Case Study) and a concise Marking Scheme.`;
     } else {
       prompt = `Draft an official, polished school circular for Education Valley School, Bhopal. Subject: "${circTopic}", Audience: ${circAudience}, Date/Event: ${circDate}. Key Instructions: ${circInstructions}. Make it professional, courteous, signed by Principal.`;
     }
@@ -100,10 +100,10 @@ export const AiAcademicStudio: React.FC<AiAcademicStudioProps> = ({
             <span>AI Academic Studio • Google Gemini Powered</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-outfit">
-            Automated CBSE Pedagogy & Question Paper Studio
+            Automated MP Board Pedagogy & Question Paper Studio
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Generate NEP 2020 aligned 5E Lesson Plans, CBSE Blueprint Question Papers with marking schemes, and official campus circulars in seconds.
+            Generate NEP 2020 aligned 5E Lesson Plans, MP Board Blueprint Question Papers with marking schemes, and official campus circulars in seconds.
           </p>
         </div>
       </div>
@@ -127,7 +127,7 @@ export const AiAcademicStudio: React.FC<AiAcademicStudioProps> = ({
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-sm">CBSE 5E Lesson Plan</h3>
+            <h3 className="font-bold text-sm">MP Board 5E Lesson Plan</h3>
             <p className={`text-[11px] mt-0.5 ${
               activeStudioTab === 'lesson_plan' ? 'text-indigo-100' : 'text-slate-500'
             }`}>
@@ -403,7 +403,7 @@ export const AiAcademicStudio: React.FC<AiAcademicStudioProps> = ({
                   {activeStudioTab === 'lesson_plan'
                     ? 'Generated 5E Lesson Plan'
                     : activeStudioTab === 'question_paper'
-                    ? 'Generated CBSE Question Paper'
+                    ? 'Generated MP Board Question Paper'
                     : 'Generated School Circular'}
                 </span>
               </div>
@@ -449,7 +449,7 @@ export const AiAcademicStudio: React.FC<AiAcademicStudioProps> = ({
               {isLoading ? (
                 <div className="h-full flex flex-col items-center justify-center space-y-3 py-16 text-slate-400">
                   <Loader2 className="w-8 h-8 text-indigo-600 animate-spin" />
-                  <p className="text-xs font-medium">Generating CBSE compliant curriculum content...</p>
+                  <p className="text-xs font-medium">Generating MP Board compliant curriculum content...</p>
                 </div>
               ) : generatedOutput ? (
                 <div className="whitespace-pre-line font-mono bg-slate-50/50 p-4 rounded-xl border border-slate-200/60">

@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   FileText
 } from 'lucide-react';
+import { divisionFor, examForTerm } from './MarksModal';
 import { Student, Role } from '../types';
 import { TIMETABLE_SLOTS, SCHOOL_INFO } from '../data/mockData';
 
@@ -21,6 +22,7 @@ interface AcademicsViewProps {
   students: Student[];
   onPrintReportCard: (student: Student) => void;
   onSelectStudent: (student: Student) => void;
+  onEditMarks: (student: Student, term: string) => void;
   currentRole: Role;
 }
 
@@ -28,13 +30,19 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
   students,
   onPrintReportCard,
   onSelectStudent,
+  onEditMarks,
   currentRole
 }) => {
   const [selectedTab, setSelectedTab] = useState<'gradebook' | 'timetable' | 'mp_board_criteria'>('gradebook');
-  const [selectedClass, setSelectedClass] = useState<string>('10th');
+  const [selectedClass, setSelectedClass] = useState<string>(students[0]?.grade ?? '10th');
   const [selectedTerm, setSelectedTerm] = useState<string>('Pre-Board');
 
+  const canEnterMarks = currentRole === 'principal' || currentRole === 'teacher';
   const classStudents = students.filter(s => s.grade === selectedClass);
+  // Rank only the students who have marks for the chosen exam
+  const ranked = classStudents
+    .filter(s => examForTerm(s, selectedTerm))
+    .sort((a, b) => examForTerm(b, selectedTerm)!.percentage - examForTerm(a, selectedTerm)!.percentage);
 
   // MP Board (MPBSE) Division & Grading Scale Definition
   const mpBoardGradingScale = [
@@ -162,9 +170,9 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {classStudents.map((student, idx) => {
-                    const exam = student.exams && student.exams.length > 0 ? student.exams[0] : null;
-                    const rank = exam?.rankInClass || idx + 1;
+                  {classStudents.map((student) => {
+                    const exam = examForTerm(student, selectedTerm) ?? null;
+                    const rank = exam ? (currentRole === 'student' ? exam.rankInClass ?? '—' : ranked.indexOf(student) + 1) : '—';
 
                     return (
                       <tr 
@@ -208,43 +216,46 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
 
                         {/* Subject Marks Columns */}
                         <td className="py-3 px-4 text-center font-mono font-semibold text-slate-800">
-                          {exam?.grades.find(g => g.subject.includes('Hindi'))?.marksObtained ?? '88'}
+                          {exam?.grades.find(g => g.subject.includes('Hindi'))?.marksObtained ?? '—'}
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-semibold text-slate-800">
-                          {exam?.grades.find(g => g.subject.includes('English'))?.marksObtained ?? '82'}
+                          {exam?.grades.find(g => g.subject.includes('English'))?.marksObtained ?? '—'}
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-semibold text-slate-800">
-                          {exam?.grades.find(g => g.subject.includes('Sanskrit') || g.subject.includes('IT'))?.marksObtained ?? '90'}
+                          {exam?.grades.find(g => g.subject.includes('Sanskrit') || g.subject.includes('IT'))?.marksObtained ?? '—'}
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-semibold text-slate-800">
-                          {exam?.grades.find(g => g.subject.includes('Math'))?.marksObtained ?? '92'}
+                          {exam?.grades.find(g => g.subject.includes('Math'))?.marksObtained ?? '—'}
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-semibold text-slate-800">
-                          {exam?.grades.find(g => g.subject.includes('Science'))?.marksObtained ?? '86'}
+                          {exam?.grades.find(g => g.subject.includes('Science'))?.marksObtained ?? '—'}
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-semibold text-slate-800">
-                          {exam?.grades.find(g => g.subject.includes('Social'))?.marksObtained ?? '84'}
+                          {exam?.grades.find(g => g.subject.includes('Social'))?.marksObtained ?? '—'}
                         </td>
 
                         {/* Aggregate Total */}
                         <td className="py-3 px-4 text-center">
                           <div className="font-bold text-slate-900 font-mono">
-                            {exam ? `${exam.percentage}%` : '87.0%'}
+                            {exam ? `${exam.percentage}%` : '—'}
                           </div>
                           <div className="text-[10px] text-slate-500 font-mono">
-                            {exam ? `${exam.totalObtainedMarks}/600` : '522/600'}
+                            {exam ? `${exam.totalObtainedMarks}/${exam.totalMaxMarks}` : 'Not entered'}
                           </div>
                         </td>
 
                         {/* Result / Division */}
                         <td className="py-3 px-4 text-center">
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                            1st Div (A+)
+                            {exam ? divisionFor(exam) : 'Pending'}
                           </span>
                         </td>
 
                         {/* Print Trigger */}
                         <td className="py-3 px-4 text-right" onClick={(e) => e.stopPropagation()}>
+                          {canEnterMarks && (
+                            <button onClick={() => onEditMarks(student, selectedTerm)} className="mr-1.5 px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold">{exam ? 'Edit marks' : 'Add marks'}</button>
+                          )}
                           <button
                             onClick={() => onPrintReportCard(student)}
                             className="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-xs"
