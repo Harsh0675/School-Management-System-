@@ -46,12 +46,12 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
 
   // MP Board (MPBSE) Division & Grading Scale Definition
   const mpBoardGradingScale = [
-    { marks: '75% - 100%', division: 'प्रथम श्रेणी विशेष योग्यता (1st Div with Distinction)', grade: 'A+', remark: 'मण्डल मेरिट एवं विशेष प्रवीणता (Merit List Candidate)' },
-    { marks: '60% - 74%', division: 'प्रथम श्रेणी (1st Division)', grade: 'A', remark: 'उत्कृष्ट प्रदर्शन (First Division Passed)' },
-    { marks: '45% - 59%', division: 'द्वितीय श्रेणी (2nd Division)', grade: 'B', remark: 'संतोषजनक उत्तीर्ण (Second Division Passed)' },
-    { marks: '33% - 44%', division: 'तृतीय श्रेणी (3rd Division)', grade: 'C', remark: 'सामान्य उत्तीर्ण (Pass Division)' },
-    { marks: '1 विषय में < 33%', division: 'पूरक परीक्षा (Supplementary / Compartment)', grade: 'SUPPL', remark: 'मण्डल पूरक परीक्षा अवसर (Eligible for Supplementary)' },
-    { marks: '2+ विषयों में < 33%', division: 'अनुत्तीर्ण (Fail / Essential Repeat)', grade: 'FAIL', remark: 'रुक जाना नहीं योजना / पुनः परीक्षा' }
+    { marks: '75% - 100%', division: '1st Division with Distinction', grade: 'A+', remark: 'Merit List Candidate' },
+    { marks: '60% - 74%', division: '1st Division', grade: 'A', remark: 'First Division Passed' },
+    { marks: '45% - 59%', division: '2nd Division', grade: 'B', remark: 'Second Division Passed' },
+    { marks: '33% - 44%', division: '3rd Division', grade: 'C', remark: 'Pass Division' },
+    { marks: '< 33% in 1 subject', division: 'Supplementary / Compartment', grade: 'SUPPL', remark: 'Eligible for Supplementary' },
+    { marks: '< 33% in 2+ subjects', division: 'Fail / Essential Repeat', grade: 'FAIL', remark: 'Ruk Jana Nahi scheme / Re-exam' }
   ];
 
   return (
@@ -60,13 +60,13 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-bold text-slate-900 font-outfit">MP Board परीक्षा एवं अंकसूची (Examination Suite)</h2>
+            <h2 className="text-xl font-bold text-slate-900 font-outfit">MP Board Examination Suite</h2>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-              माध्यमिक शिक्षा मण्डल, म.प्र. भोपाल
+              MPBSE, Bhopal
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            हाई स्कूल (10वीं) एवं हायर सेकेण्डरी (12वीं) अंकसूची, समय-सारणी एवं आंतरिक मूल्यांकन (CCE/प्रायोगिक)
+            High School (10th) and Higher Secondary (12th) marksheets, timetable and internal assessment (CCE / Practical)
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            अंक रजिस्टर (Gradebook)
+            Gradebook
           </button>
           <button
             onClick={() => setSelectedTab('timetable')}
@@ -90,7 +90,7 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            समय सारणी (Timetable)
+            Timetable
           </button>
           <button
             onClick={() => setSelectedTab('mp_board_criteria')}
@@ -100,7 +100,7 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            मण्डल ग्रेडिंग नियम (Rules)
+            Board Grading Rules
           </button>
         </div>
       </div>
@@ -113,40 +113,40 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
             <div className="flex flex-wrap items-center gap-3">
               <div>
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                  कक्षा चुनें (Class)
+                  Class
                 </label>
                 <select
                   value={selectedClass}
                   onChange={(e) => setSelectedClass(e.target.value)}
                   className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:ring-2 focus:ring-amber-500"
                 >
-                  <option value="10th">कक्षा 10वीं (हाई स्कूल बोर्ड)</option>
-                  <option value="12th">कक्षा 12वीं (हायर सेकेण्डरी बोर्ड)</option>
-                  <option value="9th">कक्षा 9वीं (मण्डल पैटर्न)</option>
-                  <option value="8th">कक्षा 8वीं (बोर्ड पैटर्न)</option>
-                  <option value="5th">कक्षा 5वीं (प्राथमिक)</option>
+                  <option value="10th">Class 10th (High School Board)</option>
+                  <option value="12th">Class 12th (Higher Secondary Board)</option>
+                  <option value="9th">Class 9th (Board Pattern)</option>
+                  <option value="8th">Class 8th (Board Pattern)</option>
+                  <option value="5th">Class 5th (Primary)</option>
                 </select>
               </div>
 
               <div>
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                  परीक्षा का प्रकार (Exam)
+                  Exam
                 </label>
                 <select
                   value={selectedTerm}
                   onChange={(e) => setSelectedTerm(e.target.value)}
                   className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:ring-2 focus:ring-amber-500"
                 >
-                  <option value="Pre-Board">प्री-बोर्ड परीक्षा 2025-26 (Pre-Board)</option>
-                  <option value="Half-Yearly">अर्धवार्षिक परीक्षा (Half-Yearly)</option>
-                  <option value="Quarterly">त्रैमासिक परीक्षा (Quarterly)</option>
-                  <option value="Annual">वार्षिक मण्डल मुख्य परीक्षा (Annual)</option>
+                  <option value="Pre-Board">Pre-Board Examination 2025-26</option>
+                  <option value="Half-Yearly">Half-Yearly Examination</option>
+                  <option value="Quarterly">Quarterly Examination</option>
+                  <option value="Annual">Annual Board Examination</option>
                 </select>
               </div>
             </div>
 
             <div className="text-xs text-slate-500 font-mono">
-              कुल छात्र: <strong className="text-slate-900">{classStudents.length} विद्यार्थी</strong>
+              Total students: <strong className="text-slate-900">{classStudents.length}</strong>
             </div>
           </div>
 
@@ -156,17 +156,17 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
                   <tr>
-                    <th className="py-3 px-4 w-12 text-center">रैंक</th>
-                    <th className="py-3 px-4">विद्यार्थी एवं समग्र ID</th>
-                    <th className="py-3 px-4 text-center">हिंदी विशिष्ट (100)</th>
-                    <th className="py-3 px-4 text-center">अंग्रेजी (100)</th>
-                    <th className="py-3 px-4 text-center">संस्कृत / IT (100)</th>
-                    <th className="py-3 px-4 text-center">गणित (100)</th>
-                    <th className="py-3 px-4 text-center">विज्ञान (100)</th>
-                    <th className="py-3 px-4 text-center">सामाजिक (100)</th>
-                    <th className="py-3 px-4 text-center">कुल प्राप्तांक / %</th>
-                    <th className="py-3 px-4 text-center">परिणाम</th>
-                    <th className="py-3 px-4 text-right">अंकसूची</th>
+                    <th className="py-3 px-4 w-12 text-center">Rank</th>
+                    <th className="py-3 px-4">Student & Samagra ID</th>
+                    <th className="py-3 px-4 text-center">Hindi (100)</th>
+                    <th className="py-3 px-4 text-center">English (100)</th>
+                    <th className="py-3 px-4 text-center">Sanskrit / IT (100)</th>
+                    <th className="py-3 px-4 text-center">Maths (100)</th>
+                    <th className="py-3 px-4 text-center">Science (100)</th>
+                    <th className="py-3 px-4 text-center">Social Sci. (100)</th>
+                    <th className="py-3 px-4 text-center">Total / %</th>
+                    <th className="py-3 px-4 text-center">Result</th>
+                    <th className="py-3 px-4 text-right">Marksheet</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -208,7 +208,7 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                             <div>
                               <div className="font-bold text-slate-900">{student.name}</div>
                               <div className="text-[10px] text-slate-500 font-mono">
-                                समग्र: <span className="font-semibold text-slate-700">{student.samagraId || student.admissionNo}</span> (रोल: {student.rollNo})
+                                Samagra: <span className="font-semibold text-slate-700">{student.samagraId || student.admissionNo}</span> (Roll: {student.rollNo})
                               </div>
                             </div>
                           </div>
@@ -259,10 +259,10 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                           <button
                             onClick={() => onPrintReportCard(student)}
                             className="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-xs"
-                            title="MP Board अंकसूची प्रिंट करें"
+                            title="Print MP Board marksheet"
                           >
                             <Printer className="w-3.5 h-3.5" />
-                            <span>अंकसूची (Print)</span>
+                            <span>Marksheet (Print)</span>
                           </button>
                         </td>
                       </tr>
@@ -282,14 +282,14 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900 font-outfit">
-                  दैनिक समय सारणी (Master Daily Timetable) • कक्षा {selectedClass}-A
+                  Master Daily Timetable • Class {selectedClass}-A
                 </h3>
                 <p className="text-xs text-slate-500">
-                  मण्डल दिशानिर्देशानुसार 8 कालखण्ड (प्रातः 08:00 से दोपहर 01:35 तक)
+                  8 periods as per board guidelines (08:00 AM to 01:35 PM)
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                सत्र 2025-26
+                Session 2025-26
               </span>
             </div>
 
@@ -307,16 +307,16 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                     <div className={`w-12 h-12 rounded-xl flex flex-col items-center justify-center font-bold shrink-0 ${
                       slot.isBreak ? 'bg-amber-200 text-amber-900' : 'bg-slate-900 text-amber-400'
                     }`}>
-                      <span className="text-[10px] uppercase">{slot.isBreak ? 'मध्यांतर' : 'कालखण्ड'}</span>
+                      <span className="text-[10px] uppercase">{slot.isBreak ? 'Break' : 'Period'}</span>
                       <span className="text-sm font-mono leading-none">{slot.period}</span>
                     </div>
 
                     <div>
                       <div className="font-bold text-sm text-slate-900">{slot.subject}</div>
                       <div className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
-                        <span>शिक्षक: <strong className="text-slate-700">{slot.teacherName}</strong></span>
+                        <span>Teacher: <strong className="text-slate-700">{slot.teacherName}</strong></span>
                         <span>•</span>
-                        <span>कक्ष: <strong className="text-slate-700">{slot.room}</strong></span>
+                        <span>Room: <strong className="text-slate-700">{slot.room}</strong></span>
                       </div>
                     </div>
                   </div>
@@ -337,10 +337,10 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <div>
             <h3 className="text-base font-bold text-slate-900 font-outfit">
-              माध्यमिक शिक्षा मण्डल, म.प्र. भोपाल (MPBSE) परीक्षा एवं श्रेणी नियम
+              MPBSE Examination and Division Rules
             </h3>
             <p className="text-xs text-slate-500">
-              हाई स्कूल (10वीं) एवं हायर सेकेण्डरी (12वीं) परीक्षा उत्तीर्ण प्राप्तांक एवं श्रेणी नियम
+              Pass marks and division rules for High School (10th) and Higher Secondary (12th)
             </p>
           </div>
 
@@ -348,10 +348,10 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
                 <tr>
-                  <th className="py-3 px-4">प्रतिशत दायरा (Marks %)</th>
-                  <th className="py-3 px-4">श्रेणी (Division)</th>
-                  <th className="py-3 px-4 text-center">ग्रेड</th>
-                  <th className="py-3 px-4">मण्डल विवरण एवं टिप्पणी</th>
+                  <th className="py-3 px-4">Marks %</th>
+                  <th className="py-3 px-4">Division</th>
+                  <th className="py-3 px-4 text-center">Grade</th>
+                  <th className="py-3 px-4">Remarks</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

@@ -10,6 +10,8 @@ import { NoticesView } from './components/NoticesView';
 import { StaffView } from './components/StaffView';
 import { TransportView } from './components/TransportView';
 import { WelcomeBanner } from './components/WelcomeBanner';
+import { AccountsView } from './components/AccountsView';
+import { Account, AuthGate } from './components/AuthGate';
 import { InsightsView } from './components/InsightsView';
 import { StudentPortalView } from './components/StudentPortalView';
 import { NewStudentModal } from './components/NewStudentModal';
@@ -19,27 +21,25 @@ import { MarksModal } from './components/MarksModal';
 import { PrintableDocumentModal, PrintableDocumentType } from './components/PrintableDocumentModal';
 import { Command, CommandPalette } from './components/CommandPalette';
 import { ConfirmDialog, ToastProvider, useToast } from './components/ui';
-import { MOCK_BUS_ROUTES, MOCK_FEES, MOCK_NOTICES, MOCK_STAFF, MOCK_STUDENTS } from './data/mockData';
+import { MOCK_BUS_ROUTES } from './data/mockData';
+import { CloudSnapshot, useSchoolData } from './lib/schoolData';
+import { cloudEnabled } from './lib/supabase';
+import { allStoredAttendance, replaceStoredAttendance } from './services/storage';
 import { downloadFile, feeStatusFor, localDate, usePersistentState } from './lib/store';
-import { FeeItem, Role, SchoolNotice, StaffMember, Student } from './types';
+import { AttendanceRecord, FeeItem, Role, Student } from './types';
 
 // Loaded on demand: it pulls in the large Gemini SDK.
 const AiAcademicStudio = lazy(() => import('./components/AiAcademicStudio').then((m) => ({ default: m.AiAcademicStudio })));
 
 const PORTAL_STUDENT_ID = 'std-1';
-const ATTENDANCE_PREFIX = 'evsb_att_';
 
-const attendanceKeys = () => Object.keys(localStorage).filter((k) => k.startsWith(ATTENDANCE_PREFIX));
-
-function Portal() {
+function Portal({ account, snapshot }: { account: Account | null; snapshot: CloudSnapshot | null }) {
   const toast = useToast();
-  const [currentRole, setCurrentRole] = usePersistentState<Role>('role', 'principal');
+  const [demoRole, setCurrentRole] = usePersistentState<Role>('role', 'principal');
+  const currentRole = account?.role ?? demoRole;
   const [activeTab, setActiveTab] = usePersistentState<TabId>('tab', 'dashboard');
   const [dark, setDark] = usePersistentState('dark', false);
-  const [students, setStudents] = usePersistentState<Student[]>('students', MOCK_STUDENTS);
-  const [fees, setFees] = usePersistentState<FeeItem[]>('fees', MOCK_FEES);
-  const [notices, setNotices] = usePersistentState<SchoolNotice[]>('notices', MOCK_NOTICES);
-  const [staff, setStaff] = usePersistentState<StaffMember[]>('staff', MOCK_STAFF);
+  const { students, fees, notices, staff, setStudents, setFees, setNotices, setStaff } = useSchoolData(snapshot, (message) => toast(message, 'info'));
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -51,11 +51,14 @@ function Portal() {
   const [printDoc, setPrintDoc] = useState<PrintableDocumentType | null>(null);
 
   const byId = (id: string | null) => students.find((s) => s.id === id) ?? null;
-  const me = byId(PORTAL_STUDENT_ID) ?? students[0];
+  // A signed-in family sees only the student the principal linked to them.
+  const me = account ? byId(account.studentId) : byId(PORTAL_STUDENT_ID) ?? students[0];
   const isStudent = currentRole === 'student';
   const allowed = NAV_ITEMS.find((i) => i.id === activeTab)?.roles.includes(currentRole);
   const tab: TabId = allowed ? activeTab : 'dashboard';
   const canEdit = currentRole === 'principal' || currentRole === 'teacher';
+  // With real accounts only the principal admits, because an admission also creates an invoice.
+  const canAdmit = account ? currentRole === 'principal' : canEdit;
 
   // The student view shows only its own record, invoices and non-staff notices.
   const visibleStudents = useMemo(() => (isStudent ? (me ? [me] : []) : students), [isStudent, me, students]);
@@ -130,7 +133,7 @@ function Portal() {
   };
 
   const backup = () => {
-    const attendance = Object.fromEntries(attendanceKeys().map((k) => [k, localStorage.getItem(k)]));
+    const attendance = allStoredAttendance();
     downloadFile(`EVSB_backup_${localDate()}.json`, JSON.stringify({ students, fees, notices, staff, attendance }, null, 2), 'application/json');
     toast('Backup downloaded');
   };
@@ -144,10 +147,10 @@ function Portal() {
       setFees(data.fees);
       setNotices(data.notices);
       setStaff(data.staff);
-      attendanceKeys().forEach((k) => localStorage.removeItem(k));
-      Object.entries(data.attendance ?? {}).forEach(([k, v]) => {
-        if (k.startsWith(ATTENDANCE_PREFIX) && typeof v === 'string') localStorage.setItem(k, v);
-      });
+      const attendance = Object.entries(data.attendance ?? {})
+        .map(([k, v]) => [k.replace(/^evsb_att_/, ''), typeof v === 'string' ? JSON.parse(v) : v] as const)
+        .filter(([, v]) => Array.isArray(v));
+      replaceStoredAttendance(Object.fromEntries(attendance) as Record<string, AttendanceRecord[]>);
       toast('Backup restored');
     } catch {
       toast('That file is not a valid school backup. Nothing was changed.', 'info');
@@ -155,25 +158,22 @@ function Portal() {
   };
 
   const reset = () => {
-    setStudents(MOCK_STUDENTS);
-    setFees(MOCK_FEES);
-    setNotices(MOCK_NOTICES);
-    setStaff(MOCK_STAFF);
-    attendanceKeys().forEach((k) => localStorage.removeItem(k));
-    toast('Sample data restored', 'info');
+    ['students', 'fees', 'notices', 'staff'].forEach((k) => localStorage.removeItem(`evsb2_${k}`));
+    replaceStoredAttendance({});
+    window.location.reload();
   };
 
   const commands = useMemo<Command[]>(() => {
     const pages: Command[] = NAV_ITEMS.filter((i) => i.roles.includes(currentRole))
-      .map((i) => ({ id: i.id, label: i.label, hint: 'Page', keywords: i.hindi, run: () => setActiveTab(i.id) }));
+      .map((i) => ({ id: i.id, label: i.label, hint: 'Page', run: () => setActiveTab(i.id) }));
     const actions: Command[] = [{ id: 'theme', label: 'Toggle dark mode', hint: 'Action', run: () => setDark((d) => !d) }];
-    if (canEdit) actions.push({ id: 'admit', label: 'New admission', hint: 'Action', keywords: 'add student', run: () => setAdmissionOpen(true) });
+    if (canAdmit) actions.push({ id: 'admit', label: 'New admission', hint: 'Action', keywords: 'add student', run: () => setAdmissionOpen(true) });
     const people: Command[] = visibleStudents.map((s) => ({
       id: s.id, label: s.name, hint: `Class ${s.grade}-${s.section}`,
       keywords: `${s.admissionNo} ${s.samagraId ?? ''} ${s.rollNo} ${s.fatherName} ${s.phone}`, run: () => setProfileId(s.id),
     }));
     return [...pages, ...actions, ...people];
-  }, [currentRole, canEdit, visibleStudents, setActiveTab, setDark]);
+  }, [currentRole, canAdmit, visibleStudents, setActiveTab, setDark]);
 
   const unpaid = visibleFees.filter((f) => f.dueAmount > 0).length;
   const low = students.filter((s) => s.attendanceRate < 75).length;
@@ -192,7 +192,7 @@ function Portal() {
   const renderTab = () => {
     switch (tab) {
       case 'students':
-        return <StudentsView students={students} onSelectStudent={select} onOpenNewAdmission={openAdmission} onPrintIdCard={printId} onPrintReportCard={printReport} currentRole={currentRole} />;
+        return <StudentsView students={students} onSelectStudent={select} onOpenNewAdmission={canAdmit ? openAdmission : undefined} onPrintIdCard={printId} onPrintReportCard={printReport} currentRole={currentRole} />;
       case 'attendance':
         return <AttendanceView students={students} onUpdateStudents={setStudents} currentRole={currentRole} />;
       case 'academics':
@@ -214,10 +214,13 @@ function Portal() {
       case 'studio':
         return <AiAcademicStudio currentRole={currentRole} onPrintGeneratedDocument={(title, content) => setPrintDoc({ type: 'text', title, content })} />;
       case 'insights':
-        return <InsightsView students={students} fees={fees} onSelectStudent={select} onBackup={backup} onRestore={restore} onReset={reset} />;
+        return <InsightsView students={students} fees={fees} onSelectStudent={select} onBackup={backup} onRestore={restore} onReset={account ? undefined : reset} />;
+      case 'accounts':
+        return account ? <AccountsView students={students} myId={account.id} /> : null;
       default:
+        if (isStudent && !me) return <p className="p-6 text-sm text-slate-600">Your account is not linked to a student record yet. Please contact the school office.</p>;
         if (isStudent && me) return <StudentPortalView student={me} notices={visibleNotices} onPrintReportCard={() => printReport(me)} onPrintIdCard={() => printId(me)} />;
-        return <DashboardView students={students} staff={staff} fees={fees} notices={notices} busRoutes={MOCK_BUS_ROUTES} onNavigate={(t) => setActiveTab(t as TabId)} onOpenAdmission={openAdmission} onSelectStudent={select} currentRole={currentRole} />;
+        return <DashboardView students={students} staff={staff} fees={fees} notices={notices} busRoutes={MOCK_BUS_ROUTES} onNavigate={(t) => setActiveTab(t as TabId)} onOpenAdmission={canAdmit ? openAdmission : undefined} onSelectStudent={select} currentRole={currentRole} />;
     }
   };
 
@@ -229,7 +232,7 @@ function Portal() {
   return (
     <>
       <div className={`h-screen flex flex-col bg-slate-100 text-slate-900 ${printDoc ? 'print:hidden' : ''}`}>
-        <Header currentRole={currentRole} dark={dark} onToggleDark={() => setDark(!dark)} onOpenMenu={() => setMenuOpen(true)}
+        <Header account={account} canAdmit={canAdmit} currentRole={currentRole} dark={dark} onToggleDark={() => setDark(!dark)} onOpenMenu={() => setMenuOpen(true)}
           onRoleChange={(r) => { setCurrentRole(r); setActiveTab('dashboard'); toast(`Viewing as ${ROLES.find((x) => x.key === r)!.name}`, 'info'); }}
           onOpenNewAdmission={openAdmission} onOpenSearch={() => setSearchOpen(true)} />
         <div className="flex flex-1 min-h-0">
@@ -261,7 +264,9 @@ function Portal() {
 export default function App() {
   return (
     <ToastProvider>
-      <Portal />
+      {cloudEnabled
+        ? <AuthGate>{(account, snapshot) => <Portal account={account} snapshot={snapshot} />}</AuthGate>
+        : <Portal account={null} snapshot={null} />}
     </ToastProvider>
   );
 }

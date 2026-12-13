@@ -24,7 +24,7 @@ import { BHOPAL_ZONES } from '../data/mockData';
 interface StudentsViewProps {
   students: Student[];
   onSelectStudent: (student: Student) => void;
-  onOpenNewAdmission: () => void;
+  onOpenNewAdmission?: () => void;
   onPrintIdCard: (student: Student) => void;
   onPrintReportCard: (student: Student) => void;
   currentRole: Role;
@@ -100,13 +100,13 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
             <span>Export CSV</span>
           </button>
 
-          <button
+          {onOpenNewAdmission && (<button
             onClick={onOpenNewAdmission}
             className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all flex items-center gap-2"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>New Admission</span>
-          </button>
+          </button>)}
         </div>
       </div>
 

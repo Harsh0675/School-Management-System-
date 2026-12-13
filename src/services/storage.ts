@@ -115,27 +115,51 @@ export const saveStoredBusRoutes = (routes: BusRoute[]): void => {
   }
 };
 
-export const getStoredAttendance = (date: string, grade: string, section: string): AttendanceRecord[] => {
+export interface AttendanceStore {
+  get: (key: string) => AttendanceRecord[];
+  set: (key: string, records: AttendanceRecord[]) => void;
+  all: () => Record<string, AttendanceRecord[]>;
+  replace: (entries: Record<string, AttendanceRecord[]>) => void;
+}
+
+const attendanceKeys = () => Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_KEYS.ATTENDANCE_PREFIX));
+
+const read = (key: string): AttendanceRecord[] => {
   try {
-    const key = `${STORAGE_KEYS.ATTENDANCE_PREFIX}${date}_${grade}_${section}`;
-    const item = localStorage.getItem(key);
-    if (!item) return [];
-    return JSON.parse(item);
+    const item = localStorage.getItem(STORAGE_KEYS.ATTENDANCE_PREFIX + key);
+    return item ? JSON.parse(item) : [];
   } catch {
     return [];
   }
 };
 
-export const saveStoredAttendance = (
-  date: string,
-  grade: string,
-  section: string,
-  records: AttendanceRecord[]
-): void => {
+const write = (key: string, records: AttendanceRecord[]) => {
   try {
-    const key = `${STORAGE_KEYS.ATTENDANCE_PREFIX}${date}_${grade}_${section}`;
-    localStorage.setItem(key, JSON.stringify(records));
+    localStorage.setItem(STORAGE_KEYS.ATTENDANCE_PREFIX + key, JSON.stringify(records));
   } catch (err) {
     console.error('Failed to save attendance to localStorage', err);
   }
 };
+
+let attendanceStore: AttendanceStore = {
+  get: read,
+  set: write,
+  all: () => Object.fromEntries(attendanceKeys().map((k) => [k.slice(STORAGE_KEYS.ATTENDANCE_PREFIX.length), read(k.slice(STORAGE_KEYS.ATTENDANCE_PREFIX.length))])),
+  replace: (entries) => {
+    attendanceKeys().forEach((k) => localStorage.removeItem(k));
+    Object.entries(entries).forEach(([k, v]) => write(k, v));
+  },
+};
+
+export const setAttendanceStore = (store: AttendanceStore) => {
+  attendanceStore = store;
+};
+
+export const getStoredAttendance = (date: string, grade: string, section: string) =>
+  attendanceStore.get(`${date}_${grade}_${section}`);
+
+export const saveStoredAttendance = (date: string, grade: string, section: string, records: AttendanceRecord[]) =>
+  attendanceStore.set(`${date}_${grade}_${section}`, records);
+
+export const allStoredAttendance = () => attendanceStore.all();
+export const replaceStoredAttendance = (entries: Record<string, AttendanceRecord[]>) => attendanceStore.replace(entries);

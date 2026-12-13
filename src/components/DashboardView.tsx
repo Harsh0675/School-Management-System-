@@ -28,7 +28,7 @@ interface DashboardViewProps {
   notices: SchoolNotice[];
   busRoutes: BusRoute[];
   onNavigate: (tab: string) => void;
-  onOpenAdmission: () => void;
+  onOpenAdmission?: () => void;
   onSelectStudent: (student: Student) => void;
   currentRole: Role;
 }
@@ -69,32 +69,32 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              माध्यमिक शिक्षा मण्डल, म.प्र. भोपाल (MPBSE) • सत्र 2025-26
+              MPBSE, Bhopal • Session 2025-26
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight font-outfit text-white">
               {SCHOOL_INFO.name}, Bhopal
             </h2>
             <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-              {SCHOOL_INFO.affiliationHindi} (School Code: {SCHOOL_INFO.schoolCode} • DISE: {SCHOOL_INFO.diseCode}). 
-              समग्र शिक्षा एवं मण्डल परीक्षा प्रबंधन प्रणाली (कक्षा 1 से 12वीं).
+              {SCHOOL_INFO.affiliation} (School Code: {SCHOOL_INFO.schoolCode} • DISE: {SCHOOL_INFO.diseCode}). 
+              School and board examination management system (Classes 1 to 12).
             </p>
           </div>
 
           {/* Quick Action Matrix */}
           <div className="flex flex-wrap gap-2.5 shrink-0">
-            <button
+            {onOpenAdmission && (<button
               onClick={onOpenAdmission}
               className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 rounded-xl text-xs font-bold shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2"
             >
               <Users className="w-4 h-4" />
-              <span>नया छात्र प्रवेश (New Admission)</span>
-            </button>
+              <span>New Admission</span>
+            </button>)}
             <button
               onClick={() => onNavigate('academics')}
               className="px-4 py-2.5 bg-slate-800 hover:bg-slate-750 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-semibold transition-all flex items-center gap-2"
             >
               <Award className="w-4 h-4 text-amber-400" />
-              <span>MP Board अंकसूची (Marksheets)</span>
+              <span>MP Board Marksheets</span>
             </button>
           </div>
         </div>
@@ -108,7 +108,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all cursor-pointer group hover:border-amber-400"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">कुल दर्ज छात्र (Students)</span>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Students</span>
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <Users className="w-5 h-5" />
             </div>
@@ -116,10 +116,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900 font-outfit">{totalStudents}</span>
             <span className="text-xs text-emerald-600 font-medium flex items-center">
-              सक्रिय छात्र
+              Active students
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">Class 1st to 12th (Hindi & English Medium)</p>
+          <p className="mt-1 text-xs text-slate-400">Class 1st to 12th (English Medium)</p>
         </div>
 
         {/* Card 2: Attendance Rate */}
@@ -128,17 +128,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all cursor-pointer group hover:border-amber-400"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">औसत उपस्थिति (Attendance)</span>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Average Attendance</span>
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <UserCheck className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900 font-outfit">{avgAttendance}%</span>
-            <span className="text-xs text-emerald-600 font-medium">मण्डल नियम: 75% अनिवार्य</span>
+            <span className="text-xs text-emerald-600 font-medium">Board rule: 75% required</span>
           </div>
           <p className="mt-1 text-xs text-amber-600 font-medium">
-            {lowAttendanceCount} विद्यार्थी 75% से कम उपस्थिति पर
+            {lowAttendanceCount} students below 75% attendance
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all cursor-pointer group hover:border-amber-400"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">कुल शुल्क जमा (Fees)</span>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Fees Collected</span>
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:scale-110 transition-transform">
               <IndianRupee className="w-5 h-5" />
             </div>
@@ -160,7 +160,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-xs text-slate-500 font-medium">({feeCollectionRate}%)</span>
           </div>
           <p className="mt-1 text-xs text-rose-600 font-medium">
-            ₹{totalFeeDue.toLocaleString('en-IN')} बकाया शुल्क (Pending)
+            ₹{totalFeeDue.toLocaleString('en-IN')} pending
           </p>
         </div>
 
@@ -170,16 +170,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all cursor-pointer group hover:border-amber-400"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">मण्डल परीक्षा (MPBSE 10/12)</span>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Board Exam (MPBSE 10/12)</span>
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <GraduationCap className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900 font-outfit">Pre-Board</span>
-            <span className="text-xs text-blue-600 font-medium">जारी है</span>
+            <span className="text-xs text-blue-600 font-medium">In progress</span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">MP Online परीक्षा फॉर्म सत्यापित</p>
+          <p className="mt-1 text-xs text-slate-400">MP Online exam forms verified</p>
         </div>
       </div>
 
@@ -192,17 +192,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900 font-outfit">
-                  विद्यार्थी पंजी एवं समग्र विवरण (Student Directory & Samagra ID)
+                  Student Directory & Samagra ID
                 </h3>
                 <p className="text-xs text-slate-500">
-                  समग्र आईडी (Samagra ID), मण्डल रोल नं, उपस्थिति एवं शुल्क स्थिति
+                  Samagra ID, board roll number, attendance and fee status
                 </p>
               </div>
               <button
                 onClick={() => onNavigate('students')}
                 className="text-xs text-amber-600 hover:text-amber-800 font-bold flex items-center gap-1"
               >
-                <span>सभी देखें ({students.length})</span>
+                <span>View all ({students.length})</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -226,20 +226,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           {student.name}
                         </span>
                         <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 rounded-md">
-                          कक्षा {student.grade}-{student.section}
+                          Class {student.grade}-{student.section}
                         </span>
                         <span className="text-[10px] font-mono text-slate-400">
-                          दाखिला: #{student.admissionNo}
+                          Admission: #{student.admissionNo}
                         </span>
                       </div>
                       <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5">
                         <span className="text-[11px] font-mono text-slate-600">
-                          समग्र ID: <span className="font-semibold text-slate-800">{student.samagraId || 'N/A'}</span>
+                          Samagra ID: <span className="font-semibold text-slate-800">{student.samagraId || 'N/A'}</span>
                         </span>
                         <span>•</span>
-                        <span className="text-[11px]">मोबाइल: {student.phone}</span>
+                        <span className="text-[11px]">Mobile: {student.phone}</span>
                         <span>•</span>
-                        <span className="text-[11px]">पिता: {student.fatherName}</span>
+                        <span className="text-[11px]">Father: {student.fatherName}</span>
                       </div>
                     </div>
                   </div>
@@ -253,11 +253,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           ? 'bg-amber-100 text-amber-800'
                           : 'bg-rose-100 text-rose-800'
                       }`}>
-                        {student.feeStatus === 'paid' ? 'जमा (Paid)' : student.feeStatus === 'partial' ? 'आंशिक (Partial)' : 'बकाया (Due)'}
+                        {student.feeStatus === 'paid' ? 'Paid' : student.feeStatus === 'partial' ? 'Partial' : 'Due'}
                       </span>
                     </div>
                     <div className="text-[11px] text-slate-500 mt-1 font-mono">
-                      उपस्थिति: <span className={`font-bold ${student.attendanceRate < 75 ? 'text-rose-600' : 'text-slate-800'}`}>{student.attendanceRate}%</span>
+                      Attendance: <span className={`font-bold ${student.attendanceRate < 75 ? 'text-rose-600' : 'text-slate-800'}`}>{student.attendanceRate}%</span>
                     </div>
                   </div>
                 </div>
@@ -270,17 +270,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex items-center justify-between mb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 font-outfit">
-                  MP Board मण्डल परीक्षा एवं शैक्षणिक गतिविधि 2025-26
+                  MP Board Examinations & Academic Activity 2025-26
                 </h3>
                 <p className="text-xs text-slate-500">
-                  माध्यमिक शिक्षा मण्डल, म.प्र. भोपाल द्वारा निर्धारित समय सारिणी
+                  Schedule set by MPBSE, Bhopal
                 </p>
               </div>
               <button
                 onClick={() => onNavigate('academics')}
                 className="text-xs text-amber-600 hover:text-amber-800 font-bold flex items-center gap-1"
               >
-                <span>अंकसूची देखें</span>
+                <span>View marksheets</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -289,26 +289,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div className="p-3.5 rounded-xl border border-amber-100 bg-amber-50/50">
                 <div className="flex items-center gap-2 text-amber-900 font-bold text-xs mb-1">
                   <Calendar className="w-4 h-4 text-amber-600" />
-                  <span>वार्षिक मुख्य परीक्षा (Annual Board Exam)</span>
+                  <span>Annual Board Exam</span>
                 </div>
                 <p className="text-xs text-slate-700">
-                  कक्षा 10वीं एवं 12वीं वार्षिक बोर्ड परीक्षा: फरवरी - मार्च 2026
+                  Class 10th and 12th annual board exams: February - March 2026
                 </p>
                 <div className="text-[11px] text-amber-700 font-mono mt-2">
-                  प्रवेश पत्र (Admit Cards): 15 जनवरी 2026 से उपलब्ध
+                  Admit cards: available from 15 January 2026
                 </div>
               </div>
 
               <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-xs mb-1">
                   <FileSpreadsheet className="w-4 h-4 text-slate-600" />
-                  <span>प्रायोगिक एवं आंतरिक मूल्यांकन (Practical & CCE)</span>
+                  <span>Practical & CCE</span>
                 </div>
                 <p className="text-xs text-slate-700">
-                  विज्ञान एवं भूगोल प्रायोगिक परीक्षा अंक मण्डल पोर्टल पर प्रविष्टि
+                  Enter Science and Geography practical marks on the board portal
                 </p>
                 <div className="text-[11px] text-slate-500 font-mono mt-2">
-                  अंतिम तिथि: 25 जनवरी 2026
+                  Last date: 25 January 2026
                 </div>
               </div>
             </div>
@@ -323,14 +323,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-rose-500 animate-ping"></div>
                 <h3 className="text-sm font-bold text-slate-900 font-outfit uppercase tracking-wider">
-                  नवीनतम सूचनाएँ (Notices)
+                  Latest Notices
                 </h3>
               </div>
               <button
                 onClick={() => onNavigate('notices')}
                 className="text-xs text-amber-600 font-bold hover:underline"
               >
-                सभी सूचनाएँ
+                All notices
               </button>
             </div>
 
@@ -364,13 +364,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-slate-900 font-outfit uppercase tracking-wider">
-                शिक्षक सूची (Faculty)
+                Faculty
               </h3>
               <button
                 onClick={() => onNavigate('staff')}
                 className="text-xs text-amber-600 font-bold hover:underline"
               >
-                कुल शिक्षक ({staff.length})
+                Total faculty ({staff.length})
               </button>
             </div>
 
@@ -389,7 +389,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-50 text-emerald-700">
-                    उपस्थित
+                    Present
                   </span>
                 </div>
               ))}
@@ -400,10 +400,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="bg-gradient-to-br from-slate-900 to-slate-850 text-white rounded-2xl p-4 shadow-md border border-amber-500/30">
             <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold mb-1">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>MPBSE मण्डल सम्बद्धता विवरण</span>
+              <span>MPBSE Affiliation</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              मध्य प्रदेश माध्यमिक शिक्षा मण्डल, भोपाल (MPBSE) के नवीन 75% अनिवार्य उपस्थिति एवं सतत् समग्र मूल्यांकन (CCE) नियमानुसार।
+              As per MPBSE, Bhopal rules on 75% compulsory attendance and Continuous and Comprehensive Evaluation (CCE).
             </p>
             <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-300 font-mono">
               <span>School Code: {SCHOOL_INFO.schoolCode}</span>

@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { ChevronDown, Menu, Moon, School, Search, Sun, UserCheck, UserPlus } from 'lucide-react';
+import { ChevronDown, LogOut, Menu, Moon, School, Search, Sun, UserCheck, UserPlus } from 'lucide-react';
 import { Role } from '../types';
 import { SCHOOL_INFO } from '../data/mockData';
 
 export const ROLES: { key: Role; name: string; tag: string }[] = [
-  { key: 'principal', name: 'Dr. R. Pandey', tag: 'Principal / प्रशासक' },
+  { key: 'principal', name: 'Dr. R. Pandey', tag: 'Principal / Admin' },
   { key: 'teacher', name: 'Mrs. Neha Verma', tag: 'Class 10th-A Teacher' },
   { key: 'accountant', name: 'Accounts Desk', tag: 'Fee Counter' },
   { key: 'student', name: 'Aarav Sharma', tag: 'Student & Parent' },
 ];
 
 interface Props {
+  account: { name: string; signOut: () => void } | null;
+  canAdmit: boolean;
   currentRole: Role;
   onRoleChange: (role: Role) => void;
   onOpenNewAdmission: () => void;
@@ -20,14 +22,14 @@ interface Props {
   onToggleDark: () => void;
 }
 
-export const Header: React.FC<Props> = ({ currentRole, onRoleChange, onOpenNewAdmission, onOpenSearch, onOpenMenu, dark, onToggleDark }) => {
+export const Header: React.FC<Props> = ({ account, canAdmit, currentRole, onRoleChange, onOpenNewAdmission, onOpenSearch, onOpenMenu, dark, onToggleDark }) => {
   const [open, setOpen] = useState(false);
   const role = ROLES.find((r) => r.key === currentRole)!;
 
   return (
     <header className="bg-slate-900 text-white border-b border-slate-800 shrink-0 z-20 print:hidden">
       <div className="bg-slate-950 px-4 py-1 text-[11px] text-amber-400 font-semibold truncate">
-        {SCHOOL_INFO.affiliationHindi} • School Code {SCHOOL_INFO.schoolCode} • सत्र 2025-26
+        {SCHOOL_INFO.affiliation} • School Code {SCHOOL_INFO.schoolCode} • Session 2025-26
       </div>
       <div className="px-3 sm:px-5 py-3 flex items-center gap-2 sm:gap-4">
         <button onClick={onOpenMenu} aria-label="Open menu" className="lg:hidden p-2 rounded-lg hover:bg-slate-800"><Menu className="w-5 h-5" /></button>
@@ -48,12 +50,18 @@ export const Header: React.FC<Props> = ({ currentRole, onRoleChange, onOpenNewAd
         <button onClick={onToggleDark} aria-label={dark ? 'Use light theme' : 'Use dark theme'} className="p-2 rounded-lg hover:bg-slate-800">
           {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
-        {(currentRole === 'principal' || currentRole === 'teacher') && (
+        {canAdmit && (
           <button onClick={onOpenNewAdmission} aria-label="New admission" className="inline-flex items-center gap-1.5 px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold">
-            <UserPlus className="w-4 h-4" /><span className="hidden md:inline">नया प्रवेश</span>
+            <UserPlus className="w-4 h-4" /><span className="hidden md:inline">New admission</span>
           </button>
         )}
 
+        {account ? (
+          <button onClick={account.signOut} aria-label="Sign out" className="flex items-center gap-2 px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-xl">
+            <span className="hidden lg:block text-left"><span className="block text-[11px] font-semibold">{account.name}</span><span className="block text-[10px] text-slate-400 capitalize">{currentRole}</span></span>
+            <LogOut className="w-4 h-4 text-amber-400" />
+          </button>
+        ) : (
         <div className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}>
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Switch role" className="flex items-center gap-2 px-2.5 py-1.5 bg-slate-800 border border-slate-700 rounded-xl">
             <UserCheck className="w-4 h-4 text-amber-400" />
@@ -71,6 +79,7 @@ export const Header: React.FC<Props> = ({ currentRole, onRoleChange, onOpenNewAd
             </div>
           )}
         </div>
+        )}
       </div>
     </header>
   );

@@ -5,10 +5,9 @@ export const SCHOOL_INFO = {
   city: 'Bhopal',
   state: 'Madhya Pradesh',
   affiliation: 'Affiliated to MP Board of Secondary Education (MPBSE, Bhopal)',
-  affiliationHindi: 'माध्यमिक शिक्षा मण्डल, मध्य प्रदेश, भोपाल सम्बद्ध',
   schoolCode: 'MPBSE-231450',
   diseCode: '23340501248',
-  tagline: 'उत्कृष्टता • संस्कार • अनुशासन | Empowering Education in Bhopal',
+  tagline: 'Empowering Education in Bhopal',
   address: 'Sector B-3, Silicon City, Kolar Road, Bhopal, M.P. - 462042',
   phone: '+91 (0755) 2894100 / +91 98260 11223',
   email: 'info@educationvalleybhopal.edu.in',
@@ -75,7 +74,7 @@ export const MOCK_STUDENTS: Student[] = [
     exams: [
       {
         id: 'ex-1',
-        examName: 'MP Board Pre-Board Examination (10वीं पूर्व परीक्षा)',
+        examName: 'MP Board Pre-Board Examination',
         term: 'Term 1 / Pre-Board',
         academicYear: '2025-26',
         totalMaxMarks: 500,
@@ -85,11 +84,11 @@ export const MOCK_STUDENTS: Student[] = [
         rankInClass: 2,
         remarks: 'Excellent command in Mathematics and Science. MPBSE Board Ready.',
         grades: [
-          { subject: 'Hindi (Special / विशिष्ट)', marksObtained: 94, maxMarks: 100, grade: 'A1', theoryMarks: 75, practicalMarks: 19 },
-          { subject: 'English (General / सामान्य)', marksObtained: 92, maxMarks: 100, grade: 'A1', theoryMarks: 73, practicalMarks: 19 },
-          { subject: 'Mathematics (गणित)', marksObtained: 98, maxMarks: 100, grade: 'A1', theoryMarks: 78, practicalMarks: 20 },
-          { subject: 'Science (विज्ञान)', marksObtained: 93, maxMarks: 100, grade: 'A1', theoryMarks: 73, practicalMarks: 20 },
-          { subject: 'Social Science (सामाजिक विज्ञान)', marksObtained: 91, maxMarks: 100, grade: 'A1', theoryMarks: 72, practicalMarks: 19 }
+          { subject: 'Hindi (Special)', marksObtained: 94, maxMarks: 100, grade: 'A1', theoryMarks: 75, practicalMarks: 19 },
+          { subject: 'English (General)', marksObtained: 92, maxMarks: 100, grade: 'A1', theoryMarks: 73, practicalMarks: 19 },
+          { subject: 'Mathematics', marksObtained: 98, maxMarks: 100, grade: 'A1', theoryMarks: 78, practicalMarks: 20 },
+          { subject: 'Science', marksObtained: 93, maxMarks: 100, grade: 'A1', theoryMarks: 73, practicalMarks: 20 },
+          { subject: 'Social Science', marksObtained: 91, maxMarks: 100, grade: 'A1', theoryMarks: 72, practicalMarks: 19 }
         ]
       }
     ]
@@ -128,7 +127,7 @@ export const MOCK_STUDENTS: Student[] = [
     exams: [
       {
         id: 'ex-2',
-        examName: 'MP Board Pre-Board Examination (10वीं पूर्व परीक्षा)',
+        examName: 'MP Board Pre-Board Examination',
         term: 'Term 1 / Pre-Board',
         academicYear: '2025-26',
         totalMaxMarks: 500,
@@ -138,11 +137,11 @@ export const MOCK_STUDENTS: Student[] = [
         rankInClass: 1,
         remarks: 'Rank 1 in School. Outstanding preparation across all MPBSE subjects.',
         grades: [
-          { subject: 'Hindi (Special / विशिष्ट)', marksObtained: 97, maxMarks: 100, grade: 'A1', theoryMarks: 77, practicalMarks: 20 },
-          { subject: 'English (General / सामान्य)', marksObtained: 96, maxMarks: 100, grade: 'A1', theoryMarks: 76, practicalMarks: 20 },
-          { subject: 'Mathematics (गणित)', marksObtained: 99, maxMarks: 100, grade: 'A1', theoryMarks: 79, practicalMarks: 20 },
-          { subject: 'Science (विज्ञान)', marksObtained: 95, maxMarks: 100, grade: 'A1', theoryMarks: 75, practicalMarks: 20 },
-          { subject: 'Social Science (सामाजिक विज्ञान)', marksObtained: 95, maxMarks: 100, grade: 'A1', theoryMarks: 75, practicalMarks: 20 }
+          { subject: 'Hindi (Special)', marksObtained: 97, maxMarks: 100, grade: 'A1', theoryMarks: 77, practicalMarks: 20 },
+          { subject: 'English (General)', marksObtained: 96, maxMarks: 100, grade: 'A1', theoryMarks: 76, practicalMarks: 20 },
+          { subject: 'Mathematics', marksObtained: 99, maxMarks: 100, grade: 'A1', theoryMarks: 79, practicalMarks: 20 },
+          { subject: 'Science', marksObtained: 95, maxMarks: 100, grade: 'A1', theoryMarks: 75, practicalMarks: 20 },
+          { subject: 'Social Science', marksObtained: 95, maxMarks: 100, grade: 'A1', theoryMarks: 75, practicalMarks: 20 }
         ]
       }
     ]
@@ -181,7 +180,7 @@ export const MOCK_STUDENTS: Student[] = [
     exams: [
       {
         id: 'ex-3',
-        examName: 'MP Board Pre-Board Examination (10वीं पूर्व परीक्षा)',
+        examName: 'MP Board Pre-Board Examination',
         term: 'Term 1 / Pre-Board',
         academicYear: '2025-26',
         totalMaxMarks: 500,
@@ -191,11 +190,11 @@ export const MOCK_STUDENTS: Student[] = [
         rankInClass: 7,
         remarks: 'Consistent performance. Recommended for extra Hindi grammar practice.',
         grades: [
-          { subject: 'Hindi (Special / विशिष्ट)', marksObtained: 78, maxMarks: 100, grade: 'A2', theoryMarks: 60, practicalMarks: 18 },
-          { subject: 'English (General / सामान्य)', marksObtained: 85, maxMarks: 100, grade: 'A2', theoryMarks: 67, practicalMarks: 18 },
-          { subject: 'Mathematics (गणित)', marksObtained: 82, maxMarks: 100, grade: 'A2', theoryMarks: 64, practicalMarks: 18 },
-          { subject: 'Science (विज्ञान)', marksObtained: 79, maxMarks: 100, grade: 'A2', theoryMarks: 61, practicalMarks: 18 },
-          { subject: 'Social Science (सामाजिक विज्ञान)', marksObtained: 81, maxMarks: 100, grade: 'A2', theoryMarks: 63, practicalMarks: 18 }
+          { subject: 'Hindi (Special)', marksObtained: 78, maxMarks: 100, grade: 'A2', theoryMarks: 60, practicalMarks: 18 },
+          { subject: 'English (General)', marksObtained: 85, maxMarks: 100, grade: 'A2', theoryMarks: 67, practicalMarks: 18 },
+          { subject: 'Mathematics', marksObtained: 82, maxMarks: 100, grade: 'A2', theoryMarks: 64, practicalMarks: 18 },
+          { subject: 'Science', marksObtained: 79, maxMarks: 100, grade: 'A2', theoryMarks: 61, practicalMarks: 18 },
+          { subject: 'Social Science', marksObtained: 81, maxMarks: 100, grade: 'A2', theoryMarks: 63, practicalMarks: 18 }
         ]
       }
     ]
@@ -423,7 +422,7 @@ export const MOCK_STAFF: StaffMember[] = [
     name: 'Mrs. Sangeeta Mukherjee',
     role: 'TGT',
     department: 'Hindi',
-    subjectTaught: 'Hindi Special (विशिष्ट हिंदी) & Sanskrit',
+    subjectTaught: 'Hindi Special & Sanskrit',
     qualification: 'M.A. (Hindi Sahitya), B.Ed',
     experienceYears: 14,
     phone: '+91 98931 22890',
@@ -602,12 +601,12 @@ export const MOCK_NOTICES: SchoolNotice[] = [
   {
     id: 'not-1',
     noticeNo: 'MPBSE-EVSB/2025/118',
-    title: 'District Collector Office Bhopal: School Timing Order for Monsoon Rain (भारी वर्षा सूचना)',
+    title: 'District Collector Office Bhopal: School Timing Order for Monsoon Rain',
     category: 'holiday',
     date: '2025-08-30',
     targetAudience: 'All',
     priority: 'urgent',
-    content: 'कार्यालय कलेक्टर एवं जिला दण्डाधिकारी, जिला भोपाल के आदेशानुसार भारी वर्षा एवं जलभराव की सम्भावना को देखते हुए प्राथमिक एवं माध्यमिक कक्षाओं का समय प्रातः 08:30 बजे से रहेगा। समस्त विद्यालय बसें निर्धारित समय से 45 मिनट विलम्ब से संचालित होंगी।',
+    content: 'By order of the Office of the Collector and District Magistrate, Bhopal: because heavy rain and waterlogging are expected, primary and middle classes will begin at 08:30 AM. All school buses will run 45 minutes later than usual.',
     signedBy: 'Dr. Rameshwar Pandey (Principal)',
     isPinned: true
   },
@@ -619,7 +618,7 @@ export const MOCK_NOTICES: SchoolNotice[] = [
     date: '2025-08-28',
     targetAudience: 'Students',
     priority: 'high',
-    content: 'माध्यमिक शिक्षा मण्डल (MPBSE), भोपाल द्वारा कक्षा 10वीं एवं 12वीं मुख्य परीक्षा 2025 हेतु ऑनलाइन परीक्षा फॉर्म एवं समग्र ई-केवाईसी सत्यापन की अंतिम तिथि 20 सितम्बर 2025 निर्धारित है। समस्त विद्यार्थी अपने आधार एवं समग्र आईडी की प्रति विद्यालय कार्यालय में अनिवार्य रूप से जमा करें।',
+    content: 'The Board of Secondary Education (MPBSE), Bhopal has set 20 September 2025 as the last date for online exam forms and Samagra e-KYC verification for the Class 10th and 12th main examination 2025. All students must submit copies of their Aadhaar and Samagra ID to the school office.',
     signedBy: 'MPBSE Examination In-charge, EVSB',
     isPinned: true
   },
@@ -631,7 +630,7 @@ export const MOCK_NOTICES: SchoolNotice[] = [
     date: '2025-08-25',
     targetAudience: 'Parents',
     priority: 'medium',
-    content: 'माध्यमिक शिक्षा मण्डल (MPBSE) के नियमानुसार बोर्ड परीक्षा में सम्मिलित होने हेतु न्यूनतम 75% उपस्थिति अनिवार्य है। जिन विद्यार्थियों की उपस्थिति 75% से कम होगी उनका प्रवेश पत्र (Admit Card) पोर्टल पर लॉक हो जाएगा। अभिभावक कृपया उपस्थिति पर विशेष ध्यान दें।',
+    content: 'Under MPBSE rules, at least 75% attendance is required to sit the board examination. Students below 75% will have their admit card locked on the portal. Parents are requested to watch attendance closely.',
     signedBy: 'Dr. Rameshwar Pandey (Principal)',
     isPinned: false
   },
@@ -643,19 +642,19 @@ export const MOCK_NOTICES: SchoolNotice[] = [
     date: '2025-08-20',
     targetAudience: 'Parents',
     priority: 'medium',
-    content: 'सत्र 2025-26 के प्रथम त्रैमासिक शुल्क एवं मण्डल परीक्षा शुल्क का भुगतान विद्यालय कार्यालय काउंटर पर अथवा विद्यालय के आधिकारिक UPI QR कोड के माध्यम से यथाशीघ्र करें।',
+    content: 'Please pay the first quarterly fee and board examination fee for session 2025-26 as soon as possible, at the school office counter or with the official school UPI QR code.',
     signedBy: 'Accounts Office, EVSB',
     isPinned: false
   }
 ];
 
 export const TIMETABLE_SLOTS: TimetableSlot[] = [
-  { id: 'tt-1', day: 'Monday', period: 1, startTime: '08:00 AM', endTime: '08:45 AM', subject: 'Hindi Special (विशिष्ट हिंदी)', teacherName: 'Mrs. Sangeeta Mukherjee', room: 'Room 204' },
-  { id: 'tt-2', day: 'Monday', period: 2, startTime: '08:45 AM', endTime: '09:30 AM', subject: 'Mathematics (गणित)', teacherName: 'Mrs. Neha Verma', room: 'Room 204' },
-  { id: 'tt-3', day: 'Monday', period: 3, startTime: '09:30 AM', endTime: '10:15 AM', subject: 'Science Theory & Practical (विज्ञान)', teacherName: 'Mr. Arvind Saxena', room: 'Science Lab' },
-  { id: 'tt-4', day: 'Monday', period: 4, startTime: '10:15 AM', endTime: '10:35 AM', subject: 'Recess / मध्याह्न अवकाश', teacherName: 'Duty Staff', room: 'Campus Ground', isBreak: true },
-  { id: 'tt-5', day: 'Monday', period: 5, startTime: '10:35 AM', endTime: '11:20 AM', subject: 'English General (सामान्य अंग्रेजी)', teacherName: 'Mrs. Neha Verma', room: 'Room 204' },
-  { id: 'tt-6', day: 'Monday', period: 6, startTime: '11:20 AM', endTime: '12:05 PM', subject: 'Social Science (सामाजिक विज्ञान)', teacherName: 'Dr. Rameshwar Pandey', room: 'Room 204' },
-  { id: 'tt-7', day: 'Monday', period: 7, startTime: '12:05 PM', endTime: '12:50 PM', subject: 'Sanskrit / Computer (संस्कृत)', teacherName: 'Mrs. Sangeeta Mukherjee', room: 'Room 204' },
-  { id: 'tt-8', day: 'Monday', period: 8, startTime: '12:50 PM', endTime: '01:35 PM', subject: 'Physical Education & Games (शारीरिक शिक्षा)', teacherName: 'Sports Teacher', room: 'School Playground' }
+  { id: 'tt-1', day: 'Monday', period: 1, startTime: '08:00 AM', endTime: '08:45 AM', subject: 'Hindi Special', teacherName: 'Mrs. Sangeeta Mukherjee', room: 'Room 204' },
+  { id: 'tt-2', day: 'Monday', period: 2, startTime: '08:45 AM', endTime: '09:30 AM', subject: 'Mathematics', teacherName: 'Mrs. Neha Verma', room: 'Room 204' },
+  { id: 'tt-3', day: 'Monday', period: 3, startTime: '09:30 AM', endTime: '10:15 AM', subject: 'Science Theory & Practical', teacherName: 'Mr. Arvind Saxena', room: 'Science Lab' },
+  { id: 'tt-4', day: 'Monday', period: 4, startTime: '10:15 AM', endTime: '10:35 AM', subject: 'Recess / Lunch Break', teacherName: 'Duty Staff', room: 'Campus Ground', isBreak: true },
+  { id: 'tt-5', day: 'Monday', period: 5, startTime: '10:35 AM', endTime: '11:20 AM', subject: 'English General', teacherName: 'Mrs. Neha Verma', room: 'Room 204' },
+  { id: 'tt-6', day: 'Monday', period: 6, startTime: '11:20 AM', endTime: '12:05 PM', subject: 'Social Science', teacherName: 'Dr. Rameshwar Pandey', room: 'Room 204' },
+  { id: 'tt-7', day: 'Monday', period: 7, startTime: '12:05 PM', endTime: '12:50 PM', subject: 'Sanskrit / Computer', teacherName: 'Mrs. Sangeeta Mukherjee', room: 'Room 204' },
+  { id: 'tt-8', day: 'Monday', period: 8, startTime: '12:50 PM', endTime: '01:35 PM', subject: 'Physical Education & Games', teacherName: 'Sports Teacher', room: 'School Playground' }
 ];

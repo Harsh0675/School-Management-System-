@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { cloudEnabled } from '../lib/supabase';
 import { AlertTriangle, Download, RotateCcw, Upload } from 'lucide-react';
 import { FeeItem, Student } from '../types';
 import { ConfirmDialog, dangerBtn, ghostBtn, primaryBtn } from './ui';
@@ -9,7 +10,7 @@ interface Props {
   onSelectStudent: (s: Student) => void;
   onBackup: () => void;
   onRestore: (file: File) => void;
-  onReset: () => void;
+  onReset?: () => void;
 }
 
 const Bar: React.FC<{ label: string; value: number; max: number; text: string; color: string }> = ({ label, value, max, text, color }) => (
@@ -49,7 +50,7 @@ export const InsightsView: React.FC<Props> = ({ students, fees, onSelectStudent,
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto">
       <div>
-        <h2 className="text-xl font-bold text-slate-900 font-outfit">Insights & Data (विश्लेषण)</h2>
+        <h2 className="text-xl font-bold text-slate-900 font-outfit">Insights & Data</h2>
         <p className="text-xs text-slate-500 mt-1">Live figures from your current records.</p>
       </div>
 
@@ -82,17 +83,17 @@ export const InsightsView: React.FC<Props> = ({ students, fees, onSelectStudent,
       </Card>
 
       <Card title="Backup & restore">
-        <p className="text-xs text-slate-500">Records are stored only in this browser on this device. Download a backup regularly; the file contains student personal data, so keep it private.</p>
+        <p className="text-xs text-slate-500">{cloudEnabled ? 'Records are stored in the school database.' : 'Records are stored only in this browser on this device.'} Download a backup regularly; the file contains student personal data, so keep it private.</p>
         <div className="flex flex-wrap gap-2">
           <button className={`${primaryBtn} inline-flex items-center gap-1.5`} onClick={onBackup}><Download className="w-3.5 h-3.5" />Download backup</button>
           <button className={`${ghostBtn} inline-flex items-center gap-1.5`} onClick={() => fileRef.current?.click()}><Upload className="w-3.5 h-3.5" />Restore from file</button>
-          <button className={`${dangerBtn} inline-flex items-center gap-1.5`} onClick={() => setConfirmReset(true)}><RotateCcw className="w-3.5 h-3.5" />Reset to sample data</button>
+          {onReset && <button className={`${dangerBtn} inline-flex items-center gap-1.5`} onClick={() => setConfirmReset(true)}><RotateCcw className="w-3.5 h-3.5" />Reset to sample data</button>}
         </div>
         <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => { setPendingFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
       </Card>
 
       {pendingFile && <ConfirmDialog title="Restore this backup?" message={`All current records will be replaced by the contents of ${pendingFile.name}.`} confirmLabel="Restore" onConfirm={() => onRestore(pendingFile)} onClose={() => setPendingFile(null)} />}
-      {confirmReset && <ConfirmDialog title="Reset all data?" message="Every admission, payment, notice and attendance entry you added will be replaced by the sample data." confirmLabel="Reset data" onConfirm={onReset} onClose={() => setConfirmReset(false)} />}
+      {confirmReset && onReset && <ConfirmDialog title="Reset all data?" message="Every admission, payment, notice and attendance entry you added will be replaced by the sample data." confirmLabel="Reset data" onConfirm={onReset} onClose={() => setConfirmReset(false)} />}
     </div>
   );
 };

@@ -3,12 +3,12 @@ import { ExamRecord, Student, SubjectGrade } from '../types';
 import { Modal, ghostBtn, inputCls, primaryBtn } from './ui';
 
 const SUBJECTS = [
-  'Hindi (Special / विशिष्ट)',
-  'English (General / सामान्य)',
-  'Sanskrit / IT (संस्कृत)',
-  'Mathematics (गणित)',
-  'Science (विज्ञान)',
-  'Social Science (सामाजिक विज्ञान)',
+  'Hindi (Special)',
+  'English (General)',
+  'Sanskrit / IT',
+  'Mathematics',
+  'Science',
+  'Social Science',
 ];
 
 const gradeFor = (m: number): SubjectGrade['grade'] =>

@@ -24,7 +24,7 @@ export const StudentPortalView: React.FC<Props> = ({ student, notices, onPrintRe
       <div className="bg-slate-900 text-white rounded-3xl p-6 flex flex-wrap items-center gap-4">
         <img src={student.avatarUrl} alt="" className="w-16 h-16 rounded-2xl object-cover" />
         <div className="flex-1 min-w-48">
-          <h2 className="text-2xl font-bold font-outfit">नमस्ते, {student.name}</h2>
+          <h2 className="text-2xl font-bold font-outfit">Welcome, {student.name}</h2>
           <p className="text-xs text-slate-300">Class {student.grade}-{student.section} • Roll {student.rollNo} • {student.admissionNo}</p>
         </div>
         <button className={`${primaryBtn} inline-flex items-center gap-1.5`} onClick={onPrintReportCard}><GraduationCap className="w-4 h-4" />Marksheet</button>
