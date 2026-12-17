@@ -13,7 +13,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { Student } from '../types';
-import { BHOPAL_ZONES, HOUSES } from '../data/mockData';
+import { BHOPAL_ZONES, SCHOOL_INFO, HOUSES } from '../data/mockData';
 import { initialsAvatar } from '../lib/store';
 
 interface NewStudentModalProps {
@@ -54,7 +54,7 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const admissionNo = `EVSB-2025-${Math.floor(1000 + Math.random() * 9000)}`;
+    const admissionNo = `EVSB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     const rollNo = `${Math.floor(10 + Math.random() * 80)}`;
     const feeStatus = initialDeposit >= 45000 ? 'paid' : initialDeposit > 0 ? 'partial' : 'overdue';
 
@@ -106,7 +106,7 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
             </div>
             <div>
               <h2 className="text-base font-bold font-outfit">New Student Admission Intake</h2>
-              <p className="text-[11px] text-slate-300">Education Valley School Bhopal • Session 2025-26</p>
+              <p className="text-[11px] text-slate-300">Education Valley School Bhopal • Session {SCHOOL_INFO.session}</p>
             </div>
           </div>
 

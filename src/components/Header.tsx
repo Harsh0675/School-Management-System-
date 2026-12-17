@@ -29,7 +29,7 @@ export const Header: React.FC<Props> = ({ account, canAdmit, currentRole, onRole
   return (
     <header className="bg-slate-900 text-white border-b border-slate-800 shrink-0 z-20 print:hidden">
       <div className="bg-slate-950 px-4 py-1 text-[11px] text-amber-400 font-semibold truncate">
-        {SCHOOL_INFO.affiliation} • School Code {SCHOOL_INFO.schoolCode} • Session 2025-26
+        {SCHOOL_INFO.affiliation} • School Code {SCHOOL_INFO.schoolCode} • Session {SCHOOL_INFO.session}
       </div>
       <div className="px-3 sm:px-5 py-3 flex items-center gap-2 sm:gap-4">
         <button onClick={onOpenMenu} aria-label="Open menu" className="lg:hidden p-2 rounded-lg hover:bg-slate-800"><Menu className="w-5 h-5" /></button>

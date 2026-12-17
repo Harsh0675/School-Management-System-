@@ -194,7 +194,7 @@ Exam Type: ${examType}
 Output valid JSON matching this schema:
 {
   "schoolName": "EDUCATION VALLEY SCHOOL, BHOPAL",
-  "examTitle": "${examType} • SESSION 2025-26",
+  "examTitle": "${examType} • SESSION 2026-27",
   "grade": "Class ${grade}",
   "subject": "${subject}",
   "timeAllowed": "1 Hour",
@@ -235,7 +235,7 @@ Output valid JSON matching this schema:
   // High-fidelity MP Board format generator
   return {
     schoolName: 'EDUCATION VALLEY SCHOOL, BHOPAL',
-    examTitle: `${examType.toUpperCase()} • ACADEMIC SESSION 2025-26`,
+    examTitle: `${examType.toUpperCase()} • ACADEMIC SESSION 2026-27`,
     grade: `Class ${grade}`,
     subject: subject,
     timeAllowed: '60 Minutes',
@@ -359,7 +359,7 @@ export const generateAICircular = async (
   targetAudience: string = 'All',
   dateContext: string = 'Upcoming Week'
 ): Promise<CircularDraftResult> => {
-  const cirNo = `EVSB/CIR/2025/${Math.floor(100 + Math.random() * 900)}`;
+  const cirNo = `EVSB/CIR/2026/${Math.floor(100 + Math.random() * 900)}`;
 
   if (aiClient) {
     try {
@@ -438,7 +438,7 @@ Ensure high academic rigor, adherence to NEP 2020 and NCERT guidelines, realisti
     return `> SAMPLE TEMPLATE: no AI key is set up, so this is fixed example text, not generated from your inputs.
 
 # EDUCATION VALLEY SCHOOL, BHOPAL
-**MPBSE School Code 231450 | Session 2025-26**
+**MPBSE School Code 231450 | Session 2026-27**
 ## PEDAGOGICAL LESSON PLAN (NEP 2020 5E MODEL)
 
 ---
@@ -500,7 +500,7 @@ By the end of this lesson, students will be able to:
 
 # EDUCATION VALLEY SCHOOL, BHOPAL
 **MPBSE School Code 231450 | School Code: 50412**
-### PERIODIC ASSESSMENT 2 (EXAMINATION 2025-26)
+### PERIODIC ASSESSMENT 2 (EXAMINATION 2026-27)
 * **Class:** 10th Standard | **Subject:** Mathematics (Standard - Code 041)
 * **Time Allowed:** 2 Hours | **Maximum Marks:** 40 Marks
 
@@ -567,10 +567,10 @@ A motorboat whose speed is $18\\text{ km/h}$ in still water takes $1$ hour more 
 **MPBSE School Code 231450 | Kolar Road Campus**
 **OFFICIAL ADMINISTRATIVE CIRCULAR**
 
-**Circular Ref No:** EVSB/CIR/2025/184 &emsp;&emsp; **Date:** October 10, 2025
+**Circular Ref No:** EVSB/CIR/2026/184 &emsp;&emsp; **Date:** December 15, 2026
 
 **TO:** All Respected Parents & Guardians (Classes 1st to 12th)  
-**SUBJECT:** Annual Academic & Science Exhibition — *ROBOTRON 2025*
+**SUBJECT:** Annual Academic & Science Exhibition — *ROBOTRON 2027*
 
 ---
 
@@ -578,7 +578,7 @@ Dear Parents & Well-Wishers,
 
 Greetings from the Education Valley School Bhopal family!
 
-We are delighted to announce our upcoming **Annual Science, AI & Innovation Exhibition — "ROBOTRON 2025"**, scheduled to be held on **Saturday, October 18, 2025**, at the School Central Auditorium and STEM Innovation Labs.
+We are delighted to announce our upcoming **Annual Science, AI & Innovation Exhibition — "ROBOTRON 2027"**, scheduled to be held on **Saturday, January 16, 2027**, at the School Central Auditorium and STEM Innovation Labs.
 
 The exhibition provides an extraordinary platform for our young scholars to demonstrate their scientific acumen, environmental models, robotics prototypes, and AI-driven social innovations.
 

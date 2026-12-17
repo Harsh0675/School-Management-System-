@@ -67,7 +67,7 @@ export const NoticesView: React.FC<NoticesViewProps> = ({
     e.preventDefault();
     const newNotice: SchoolNotice = {
       id: `not_${Date.now()}`,
-      noticeNo: `EVSB/CIR/2025/${Math.floor(100 + Math.random() * 900)}`,
+      noticeNo: `EVSB/CIR/${new Date().getFullYear()}/${Math.floor(100 + Math.random() * 900)}`,
       title,
       content,
       date: new Date().toISOString().split('T')[0],

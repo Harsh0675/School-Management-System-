@@ -137,7 +137,7 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                   onChange={(e) => setSelectedTerm(e.target.value)}
                   className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:ring-2 focus:ring-amber-500"
                 >
-                  <option value="Pre-Board">Pre-Board Examination 2025-26</option>
+                  <option value="Pre-Board">Pre-Board Examination {SCHOOL_INFO.session}</option>
                   <option value="Half-Yearly">Half-Yearly Examination</option>
                   <option value="Quarterly">Quarterly Examination</option>
                   <option value="Annual">Annual Board Examination</option>
@@ -289,7 +289,7 @@ export const AcademicsView: React.FC<AcademicsViewProps> = ({
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                Session 2025-26
+                Session {SCHOOL_INFO.session}
               </span>
             </div>
 

@@ -48,7 +48,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
   // New Payment Form State
   const [selectedStudentId, setSelectedStudentId] = useState<string>(students[0]?.id || '');
-  const [term, setTerm] = useState<string>('Q2 (Jul-Sep 2025)');
+  const [term, setTerm] = useState<string>('Q3 (Oct-Dec 2026)');
   const [tuitionFee, setTuitionFee] = useState<number>(24000);
   const [transportFee, setTransportFee] = useState<number>(9000);
   const [labFee, setLabFee] = useState<number>(6000);
@@ -97,7 +97,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
     const newFeeItem: FeeItem = {
       id: `fee_${Date.now()}`,
-      invoiceNo: `EVSB-INV-2025-${Math.floor(1000 + Math.random() * 9000)}`,
+      invoiceNo: `EVSB-INV-2026-${Math.floor(1000 + Math.random() * 9000)}`,
       studentId: st.id,
       studentName: st.name,
       admissionNo: st.admissionNo,
@@ -112,7 +112,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
       totalAmount: total,
       paidAmount,
       dueAmount: due,
-      dueDate: '2025-07-15',
+      dueDate: localDate(new Date(Date.now() + 15 * 86_400_000)),
       paidDate: localDate(),
       status,
       paymentMode,
@@ -132,7 +132,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900 font-outfit">Accounts & Fee Collection Desk</h2>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
-              Q2 Session 2025-26
+              Session 2026-27
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
@@ -152,7 +152,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-          <div className="text-xs font-bold uppercase text-slate-400">Total Collected (Q2)</div>
+          <div className="text-xs font-bold uppercase text-slate-400">Total Collected</div>
           <div className="text-2xl font-bold text-emerald-600 font-outfit mt-1">
             ₹{totalCollected.toLocaleString('en-IN')}
           </div>
@@ -358,10 +358,10 @@ export const FeesView: React.FC<FeesViewProps> = ({
                     onChange={(e) => setTerm(e.target.value)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900"
                   >
-                    <option value="Q1 (Apr-Jun 2025)">Q1 (Apr-Jun 2025)</option>
-                    <option value="Q2 (Jul-Sep 2025)">Q2 (Jul-Sep 2025)</option>
-                    <option value="Q3 (Oct-Dec 2025)">Q3 (Oct-Dec 2025)</option>
-                    <option value="Q4 (Jan-Mar 2026)">Q4 (Jan-Mar 2026)</option>
+                    <option value="Q1 (Apr-Jun 2026)">Q1 (Apr-Jun 2026)</option>
+                    <option value="Q2 (Jul-Sep 2026)">Q2 (Jul-Sep 2026)</option>
+                    <option value="Q3 (Oct-Dec 2026)">Q3 (Oct-Dec 2026)</option>
+                    <option value="Q4 (Jan-Mar 2027)">Q4 (Jan-Mar 2027)</option>
                   </select>
                 </div>
 

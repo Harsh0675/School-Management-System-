@@ -265,7 +265,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
 
                 <div className="mt-4 pt-3 border-t border-amber-500/30 flex items-center justify-between text-[10px] text-amber-300">
                   <span>School Code: {SCHOOL_INFO.schoolCode}</span>
-                  <span className="font-bold text-white">Session: 2025-26</span>
+                  <span className="font-bold text-white">Session: {SCHOOL_INFO.session}</span>
                 </div>
               </div>
 
@@ -398,7 +398,7 @@ export const PrintableDocumentModal: React.FC<PrintableDocumentModalProps> = ({
               </div>
 
               <div className="flex justify-between text-xs text-slate-600 font-mono border-b pb-2">
-                <span>No: EVSB/Notice/2025/{documentData.notice.id.slice(-4)}</span>
+                <span>No: EVSB/Notice/{documentData.notice.date.slice(0, 4)}/{documentData.notice.id.slice(-4)}</span>
                 <span>Date: {documentData.notice.date}</span>
               </div>
 

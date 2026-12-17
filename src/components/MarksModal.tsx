@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ExamRecord, Student, SubjectGrade } from '../types';
+import { SCHOOL_INFO } from '../data/mockData';
 import { Modal, ghostBtn, inputCls, primaryBtn } from './ui';
 
 const SUBJECTS = [
@@ -54,7 +55,7 @@ export const MarksModal: React.FC<{ student: Student; term: string; onSave: (s: 
       id: existing?.id ?? `ex_${Date.now()}`,
       examName: existing?.examName ?? `${term} Examination`,
       term: existing?.term ?? term,
-      academicYear: existing?.academicYear ?? '2025-26',
+      academicYear: existing?.academicYear ?? SCHOOL_INFO.session,
       totalMaxMarks: max,
       totalObtainedMarks: total,
       percentage: +((total / max) * 100).toFixed(1),

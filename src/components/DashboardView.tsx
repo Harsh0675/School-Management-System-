@@ -69,7 +69,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              MPBSE, Bhopal • Session 2025-26
+              MPBSE, Bhopal • Session {SCHOOL_INFO.session}
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight font-outfit text-white">
               {SCHOOL_INFO.name}, Bhopal
@@ -270,7 +270,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex items-center justify-between mb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 font-outfit">
-                  MP Board Examinations & Academic Activity 2025-26
+                  MP Board Examinations & Academic Activity {SCHOOL_INFO.session}
                 </h3>
                 <p className="text-xs text-slate-500">
                   Schedule set by MPBSE, Bhopal
@@ -292,10 +292,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <span>Annual Board Exam</span>
                 </div>
                 <p className="text-xs text-slate-700">
-                  Class 10th and 12th annual board exams: February - March 2026
+                  Class 10th and 12th annual board exams: dates to be announced
                 </p>
                 <div className="text-[11px] text-amber-700 font-mono mt-2">
-                  Admit cards: available from 15 January 2026
+                  Admit cards: date to be announced
                 </div>
               </div>
 
@@ -308,7 +308,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   Enter Science and Geography practical marks on the board portal
                 </p>
                 <div className="text-[11px] text-slate-500 font-mono mt-2">
-                  Last date: 25 January 2026
+                  Last date: to be announced
                 </div>
               </div>
             </div>

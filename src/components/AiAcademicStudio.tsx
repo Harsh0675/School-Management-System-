@@ -46,9 +46,9 @@ export const AiAcademicStudio: React.FC<AiAcademicStudioProps> = ({
   const [qpDifficulty, setQpDifficulty] = useState('30% Easy, 50% Medium, 20% HOTS (High Order Thinking)');
 
   // Circular Form State
-  const [circTopic, setCircTopic] = useState('Annual Science Exhibition & Robotron 2025');
+  const [circTopic, setCircTopic] = useState('Annual Science Exhibition & Robotron 2027');
   const [circAudience, setCircAudience] = useState('Parents and Students (Classes 6th to 12th)');
-  const [circDate, setCircDate] = useState('October 18, 2025');
+  const [circDate, setCircDate] = useState('January 16, 2027');
   const [circInstructions, setCircInstructions] = useState('Parents are cordially invited to witness student science prototypes from 09:30 AM to 01:30 PM. Model submission deadline is October 14.');
 
   const handleGenerate = async () => {
